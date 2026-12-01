@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 内部工具：不让搜索引擎收录，也不与游戏站同域公开（见 server/README.md「上生产前必须补的项」）。 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>归墟纪 · 运营后台</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!--
+      独立运营后台（Vue 3 + Vite）—— **不进游戏包**。
+
+      为什么单起一个工程而不是继续用 admin/index.html 那个零依赖静态页：
+        · 功能面扩大后（总览 / 玩家 / 运营 / 排行 / BOSS / 社交 / 管理员 / 审计 / 数值），
+          单文件里手写 DOM 与状态已难维护，组件化 + 路由才是正解；
+        · 构建完全隔离（见 admin/vite.config.ts）：主站那两条给内嵌 WebView 用的插件
+          不挂到这里，产物也就不含任何游戏逻辑。
+
+      部署：`npm run build:admin` 产出 admin/dist/，整目录丢到静态托管的 /admin/ 下即可
+      （base: './' 走相对路径，子目录可用）。也可 `npm run dev:admin` 本地起服务联调。
+    -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
