@@ -1,0 +1,46 @@
+{
+  "name": "guixu-ji",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "归墟纪——一款可离线游玩的文字修仙放置游戏（独立复刻版）",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:admin": "vite --config admin/vite.config.ts",
+    "build": "vue-tsc -b && vite build",
+    "build:admin": "vue-tsc -p admin/tsconfig.json && vite build --config admin/vite.config.ts",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "server": "node --import ./server/loader.mjs server/index.mjs",
+    "test:server": "node --import ./server/loader.mjs --test server/",
+    "build:server": "node server/build-cloud.mjs",
+    "deploy:server": "npm run build:server && tcb fn deploy guixu-api --yes",
+    "type-check": "vue-tsc -b",
+    "check": "npm run type-check && npm run test",
+    "build:h5": "vite build --mode h5 && node scripts/single-file.mjs",
+    "build:all": "npm run build && npm run build:h5",
+    "build:bridge": "vite build --config scripts/bridge.vite.config.ts",
+    "pack:godot-web": "node scripts/pack-godot-web.mjs"
+  },
+  "dependencies": {
+    "pinia": "^3.0.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/test-utils": "^2.5.1",
+    "@vue/tsconfig": "^0.9.1",
+    "autoprefixer": "^10.5.4",
+    "esbuild": "^0.25.12",
+    "happy-dom": "^21.0.4",
+    "postcss": "^8.5.26",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.0",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.0",
+    "vue-tsc": "^2.2.0"
+  }
+}

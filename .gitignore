@@ -1,0 +1,45 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-h5/
+归墟纪/
+*.zip
+
+# 本地密钥，禁止入库
+.env
+.env.local
+server/.env.local
+
+# 服务端运行时数据（含会话 token 与玩家存档）
+server/data/
+
+# 云函数打包产物（由 npm run build:server 生成）
+cloudfunctions/
+
+# 美术生成过程的中间 PNG（finalize.py 只收编规格化后的 webp，原图不入库）
+.art-tmp/
+
+# Godot：编辑器缓存、Web 导出目录、以及由 npm run build:bridge 生成的核心桥
+godot/.godot/
+godot/build/
+godot/web/core.bundle.js
+
+# 本地调试与一次性输出（不进仓库）
+*.log
+.qa-*
+tserr*.txt
+vitest*.txt
+tc-errors.txt
+check-out.log
+cloudbase-stale-files.txt
+.wbapp_*.genie
+docs/screenshots/raw/
+
+# 本地美术生成工作区（原始 AI 输出，不入库）
+.workbuddy/
+
+# 本地 AI 工具工作区与会话缓存（不入库）
+.agents/
+.claude/
+.trae/
+.dsh-meow/

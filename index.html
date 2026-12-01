@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <!-- 竖屏手游:向支持的 WebView / 移动浏览器声明首选竖屏 -->
+    <meta name="screen-orientation" content="portrait" />
+    <meta name="x5-orientation" content="portrait" />
+    <meta name="full-screen" content="yes" />
+    <meta name="browsermode" content="application" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>归墟纪 · 一念归墟 一念开天</title>
+    <meta name="description" content="归墟纪——文字修仙放置游戏" />
+    <!--
+      启动看门狗(CSS 之前、入口脚本之前执行)。
+      存在的唯一理由:入口是经典脚本,**整包解析期**的语法错误会在 main.ts 之前就抛出来,
+      那时 main.ts 里的自救面板还没装上 —— 玩家看到的是永远停住的开机画面(反馈里叫「黑屏」)。
+      这段独立小脚本 parse 不依赖任何库,能接住那种错误,并把「为什么没进去」写在屏幕上,
+      玩家截图即可回报。正常情况下它什么都不做(Vue 挂载成功即 __GX_BOOT.ok)。
+    -->
+    <script>
+      (function () {
+        window.__GX_BOOT = { ok: false, err: '', stage: 'html' }
+        function note(msg) {
+          if (!msg) return
+          if (!window.__GX_BOOT.err) window.__GX_BOOT.err = String(msg)
+        }
+        // 「更新后黑屏」最常见的成因:HTML 是**旧缓存**,里面引的 assets/index-<旧hash>.js
+        // 已被新包替换掉 → 404,脚本整段不执行,页面停在开机画面。
+        // 这不是玩家能自己修的事,故这里自动补一次带时间戳的重取(一会话只补一次,防死循环)。
+        var retried = false
+        function retryStale() {
+          if (retried) return
+          retried = true
+          try {
+            if (sessionStorage.getItem('gx.assetRetry') === '1') return
+            sessionStorage.setItem('gx.assetRetry', '1')
+          } catch (_) { /* 隐私模式:那就只本页自愈一次 */ }
+          var href = location.href.split('#')[0]
+          href += (href.indexOf('?') >= 0 ? '&' : '?') + '_r=' + Date.now()
+          location.replace(href + (location.hash || ''))
+        }
+        window.addEventListener('error', function (e) {
+          var t = e && e.target
+          // 资源标签(script/link)出错没有 message,只有 target —— 一律按「取不到资源」处理
+          if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) { retryStale(); return }
+          note((e && (e.message || (e.error && e.error.message))) || '')
+        }, true)
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e && e.reason
+          note(r && r.message ? r.message : r)
+        })
+        function panel() {
+          if (window.__GX_BOOT.ok) return // 已经跑起来了
+          if (!document.querySelector('.boot-splash')) return // Vue 已接管
+          if (document.querySelector('[data-crash-shield]')) return // 自救面板已在
+          var box = document.createElement('div')
+          box.setAttribute('data-boot-fail', '1')
+          box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;background:#141210;color:#e8e2d6;font-family:system-ui,-apple-system,sans-serif;text-align:center'
+          var title = document.createElement('div')
+          title.style.fontSize = '17px'
+          title.textContent = '游戏没能启动'
+          var msg = document.createElement('div')
+          msg.style.cssText = 'font-size:12px;line-height:1.6;opacity:.6;max-width:30em;word-break:break-all'
+          msg.textContent = (window.__GX_BOOT.err || '脚本未执行完成(可能是网络中断或内核不支持)') +
+            ' · 停在:' + (window.__GX_BOOT.stage || 'html')
+          var btnStyle = 'flex:1;padding:12px 16px;border-radius:10px;border:1px solid #6b5a3e;background:#1d1a15;color:#e8e2d6;font-size:14px;cursor:pointer'
+          var row = document.createElement('div')
+          row.style.cssText = 'display:flex;gap:10px;width:100%;max-width:30em;margin-top:6px'
+          var reload = document.createElement('button')
+          reload.style.cssText = btnStyle
+          reload.textContent = '重新加载'
+          reload.onclick = function () { location.reload() }
+          var copy = document.createElement('button')
+          copy.style.cssText = btnStyle
+          copy.textContent = '复制错误信息'
+          copy.onclick = function () {
+            var text = '归墟纪启动失败:' + (window.__GX_BOOT.err || '无错误信息') +
+              ' | UA:' + navigator.userAgent
+            try { navigator.clipboard.writeText(text) } catch (_) { }
+            copy.textContent = '已复制'
+          }
+          row.appendChild(reload)
+          row.appendChild(copy)
+          box.appendChild(title)
+          box.appendChild(msg)
+          box.appendChild(row)
+          document.body.appendChild(box)
+        }
+        // 12s 仍停在开机画面 = 要么整包没跑,要么挂载期就挂了。此时快速失败比无限等待好。
+        setTimeout(panel, 12000)
+        // 主线程被长任务堵住时 setTimeout 也可能被推迟;补一个「可见时再判一次」。
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) setTimeout(panel, 1200)
+        })
+      })()
+    </script>
+    <!--
+      开机文字:入口脚本是**经典脚本**(见 vite.config.ts),必须先下载解析完才挂载。
+      h5 单文件把整包塞进一个 HTML,这段解析期最长可达数秒 —— 没有占位就是白屏。
+      Vue 挂载时会清空 #app 内已有的 HTML,故这里放手写的内容即可,无需额外卸载逻辑。
+    -->
+    <style>
+      .boot-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: #05080f;
+        color: rgb(226 232 240 / 0.82);
+        font-family: "Songti SC", "STSong", serif;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+      }
+      .boot-splash b { font-size: 18px; font-weight: 400; }
+      .boot-splash span { font-size: 11px; color: rgb(226 232 240 / 0.42); }
+    </style>
+  </head>
+  <body class="bg-void-950 text-ink">
+    <div id="app"><div class="boot-splash"><b>归墟纪</b><span>正在开卷…</span></div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

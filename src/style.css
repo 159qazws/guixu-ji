@@ -1,0 +1,1832 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+ * 归墟纪 · x.ai 设计令牌(awesome-design-md)
+ *
+ * 来源:references/design-md/x.ai/DESIGN.md —— 近黑画布 #0a0a0a、
+ * 发丝描边 #212327、白色主按钮、等宽眉标、全胶囊交互件、零投影。
+ * 令牌先落成 CSS 变量,再由 Tailwind 主题(dark 键位)与 @layer components 消费;
+ * 业务代码只引用语义名,不写十六进制。
+ * ============================================================ */
+:root {
+  color-scheme: dark;
+
+  /* 色板 —— 与 tailwind.config.js 的 canvas/ink/bronze 同源,改一处即全站生效 */
+  --gx-canvas: #0a0a0a;
+  --gx-surface: #191919;
+  --gx-surface-soft: #1a1c20;
+  --gx-surface-mid: #363a3f;
+  --gx-hairline: #212327;
+  --gx-hairline-strong: #363a3f;
+  --gx-ink: #ffffff;
+  --gx-body: #dadbdf;
+  --gx-mute: #7d8187;
+  --gx-sunset: #ff7a17;
+  --gx-sunset-soft: #ffc285;
+  --gx-dusk: #7c3aed;
+  --gx-twilight: #c4b5fd;
+  --gx-breeze: #a0c3ec;
+  --gx-midnight: #0d1726;
+
+  /* 形制 —— 卡片 8px、交互件全胶囊、发丝 1px */
+  --gx-radius: 8px;
+  --gx-radius-lg: 12px;
+  --gx-pill: 9999px;
+  --gx-hair: 1px;
+
+  /* 字体 —— 无网络字体:全部落系统栈,单文件 H5 离线也能一致 */
+  --gx-font: Inter, 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --gx-font-mono: 'Geist Mono', 'JetBrains Mono', SFMono-Regular, ui-monospace,
+    Menlo, Consolas, monospace;
+
+  /* 移动端横向留白:窄屏收到 10px,常规 12px,由 .page-wrap / .top-bar 共用。
+     一处变量控制,避免顶栏与内容区各自贴边、看起来错开一格。 */
+  --gx-gutter: 12px;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--gx-canvas);
+  color: var(--gx-body);
+  font-family: var(--gx-font);
+  /* 竖屏手游:禁下拉回弹与双击缩放,滚动只发生在内容区 */
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 细滚动条:深色画布上不出现一条亮灰系统滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gx-hairline-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+*::-webkit-scrollbar-thumb {
+  border-radius: var(--gx-pill);
+  background: var(--gx-hairline-strong);
+}
+
+/* ============================================================
+ * 组件层 —— x.ai 组件体系的落地实现
+ *
+ * 逐条对应 DESIGN.md 的组件规范:
+ *   卡片/面板 = 炭灰面 + 1px 发丝描边 + 8px 圆角,无投影、无渐变;
+ *   按钮 = 全胶囊,静止为透明 + 白 24% 描边,主按钮反转为白底黑字;
+ *   输入 = 发丝描边胶囊,聚焦只把描边提亮到白,不加外发光;
+ *   页签 = 文字色阶 + 顶部 2px 白色指示条,不用底色块。
+ * 所有状态只过渡 color / background-color / border-color / transform,
+ * 不碰 box-shadow 与 filter,避免中低端机滚动时反复重绘。
+ * ============================================================ */
+@layer components {
+  /* 竖屏手游壳:一律铺满承载它的视口(手机浏览器 / App 内置 WebView 都满屏)。
+     宽屏(平板/桌面)不做「手机壳居中」,只把内容行宽收到 42rem,避免长行难读。 */
+  .app-shell {
+    @apply relative flex flex-col overflow-hidden bg-canvas;
+    width: 100%;
+    /* flex 子项的默认 min-height:auto 会让长页面把底栏顶出屏外 */
+    min-height: 0;
+    isolation: isolate;
+    /*
+     * 高度必须写成「三行递进」:老内核不认 dvh 时整条声明会被丢掉,
+     * 只剩内容高度 —— 底栏就浮在屏幕中间,下面一片空白(实测 /market 只剩 215px)。
+     * 故先给 100vh 兜底,再让支持的内核用 dvh 覆盖(避开 iOS 地址栏抖动)。
+     */
+    height: 100vh;
+    height: 100dvh;
+  }
+  .scroll-pane {
+    @apply flex-1 overflow-y-auto overscroll-contain;
+    min-height: 0;
+    /* 让移动端滚动走原生惯性,并明确只接管纵向手势 */
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  /* ── 卡片 / 面板 ─────────────────────────────────────────────────
+   * x.ai 的「次级表面」:抬升只靠一层炭灰 + 一圈发丝描边,绝不投影。
+   * 内距 14px,与旧版总内距一致 —— 换皮不挪布局。
+   */
+  .card {
+    @apply relative;
+    background: var(--gx-surface);
+    border: var(--gx-hair) solid var(--gx-hairline);
+    border-radius: var(--gx-radius);
+    padding: clamp(12px, 3.5vw, 14px);
+  }
+  /* 可点卡片(清单行、入口块)追加 --interactive:描边提亮即「可点」 */
+  .card--interactive {
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .card--interactive:hover {
+    border-color: var(--gx-hairline-strong);
+    background: var(--gx-surface-soft);
+  }
+  .card--interactive:active {
+    transform: scale(0.995);
+  }
+  /* 卡片内节奏:由 .card 一处给死,模板不再各写 space-y-1/1.5/2/3 ——
+     同一屏里三种行距正是「看着挤又看着乱」的根子。 */
+  .card > * + * {
+    margin-top: 0.5rem;
+  }
+
+  /* ── 弹窗 ────────────────────────────────────────────────────────
+   * 比卡片更「重」:退到最深的画布色,改用 2px 高对比描边把浮层推出来 ——
+   * x.ai 的浮层不靠阴影,靠明度差与描边。12px 圆角是它的浮层上限。
+   * 必须写在 .card 之后(同优先级,后来者胜)。
+   */
+  .dialog-card {
+    background: var(--gx-canvas);
+    border: var(--gx-hair) solid var(--gx-hairline-strong);
+    border-radius: var(--gx-radius-lg);
+    padding: 16px;
+  }
+
+  /* ── 按钮 ────────────────────────────────────────────────────────
+   * 全胶囊形。静止态是「透明底 + 白 24% 描边」的细线钮;
+   * 悬停只抬描边到白 55% 并补 7% 白底,按下再补到 12% 并轻缩 ——
+   * 三态靠明度说话,不换图、不发光,滚动时不产生重绘。
+   * 内距对齐旧版可点区域(≥32px 高),手指目标不缩水。
+   */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 text-sm text-ink transition
+      disabled:cursor-not-allowed disabled:opacity-35;
+    min-height: 32px;
+    padding: 5px 14px;
+    border: var(--gx-hair) solid rgb(255 255 255 / 0.24);
+    border-radius: var(--gx-pill);
+    background: transparent;
+    line-height: 1.2;
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: 0.16s;
+    transition-timing-function: ease;
+  }
+  .btn:hover:enabled {
+    background: rgb(255 255 255 / 0.07);
+    border-color: rgb(255 255 255 / 0.55);
+  }
+  .btn:active:enabled {
+    background: rgb(255 255 255 / 0.12);
+    transform: scale(0.97);
+  }
+  /* 主按钮:白底黑字,一屏只出现一个 */
+  .btn-primary {
+    @apply text-canvas;
+    background: var(--gx-ink);
+    border-color: var(--gx-ink);
+    font-weight: 500;
+  }
+  .btn-primary:hover:enabled {
+    background: #f4f4f2;
+    border-color: #f4f4f2;
+  }
+  .btn-primary:active:enabled {
+    background: #e6e6e3;
+    border-color: #e6e6e3;
+  }
+  /* 次按钮:无描边的纯文字钮,温度比细线钮更低 */
+  .btn-ghost {
+    @apply text-body;
+    border-color: transparent;
+  }
+  .btn-ghost:hover:enabled {
+    @apply text-ink;
+    background: rgb(255 255 255 / 0.06);
+    border-color: transparent;
+  }
+  /* 危险件:描边与文字都收到落日橙的语义色,但仍是细线,不做红底警示条 */
+  .btn-danger {
+    @apply text-sunset-soft;
+    border-color: rgb(255 122 23 / 0.45);
+  }
+  .btn-danger:hover:enabled {
+    background: rgb(255 122 23 / 0.1);
+    border-color: rgb(255 122 23 / 0.8);
+  }
+  /* 按钮尺寸三档:默认 / btn-sm / btn-xs。模板不再手写 !px-2 !py-0.5 text-[10px] */
+  .btn-sm {
+    @apply text-xs;
+    min-height: 26px;
+    padding: 3px 10px;
+  }
+  .btn-xs {
+    @apply text-[11px];
+    min-height: 22px;
+    padding: 2px 8px;
+    gap: 4px;
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* ── 键盘焦点:统一焦点环 ─────────────────────────────
+   * 只在键盘导航时显形(:focus-visible)—— 鼠标与触屏点按不画圈。
+   * x.ai 用纯白 2px 环、偏移 2px:在近黑画布上是最高对比,也最克制。
+   * 部分老 WebView 不支持 :focus-visible 时退回 :focus。
+   */
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--gx-ink);
+    outline-offset: 2px;
+  }
+  @supports not selector(:focus-visible) {
+    :where(button, a, input, select, textarea, [tabindex]):focus {
+      outline: 2px solid var(--gx-ink);
+      outline-offset: 2px;
+    }
+  }
+
+  /* 卡片标题:等宽大字距的小眉标(11px / 0.14em),信息层级靠字距而非粗细 */
+  .card-title {
+    @apply text-[11px] font-medium text-mute;
+    font-family: var(--gx-font-mono);
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+  }
+  /* 眉标 / 大标题 / 副行:一屏的排版三件套,模板不再各写字号 */
+  .gx-eyebrow {
+    @apply text-[10px] font-medium text-sunset-soft;
+    font-family: var(--gx-font-mono);
+    letter-spacing: 0.18em;
+  }
+  .gx-title {
+    @apply text-ink;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .gx-sub {
+    @apply text-body;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .gx-rule {
+    height: var(--gx-hair);
+    background: var(--gx-hairline);
+  }
+
+  /* 墨签:比 btn 更轻的可选小签(交谈话题、快捷词条这类)。
+     胶囊 + 发丝描边,悬停提亮描边,按下下沉。 */
+  .chip-ink {
+    @apply inline-flex items-center gap-1 text-xs text-body transition
+      disabled:cursor-not-allowed disabled:opacity-40;
+    min-height: 24px;
+    padding: 2px 9px;
+    border: var(--gx-hair) solid var(--gx-hairline-strong);
+    border-radius: var(--gx-pill);
+    transition-property: color, background-color, border-color;
+    transition-duration: 0.16s;
+  }
+  .chip-ink:not(:disabled):hover {
+    @apply text-ink;
+    border-color: rgb(255 255 255 / 0.55);
+  }
+  .chip-ink:not(:disabled):active {
+    background: rgb(255 255 255 / 0.1);
+  }
+  /* 选中态:反转为白底黑字,与主按钮同一套反色逻辑 */
+  .chip-ink[aria-pressed='true'],
+  .chip-ink.is-active {
+    @apply text-canvas;
+    background: var(--gx-ink);
+    border-color: var(--gx-ink);
+  }
+
+  /* ── 品质印章(ui_seal_1..5.webp) ────────────────────────────────────
+   * 一枚 14px 的色阶小章,给「品质」这件事一个图形标记,而不是只靠文字颜色。
+   * 用法:<i class="seal" :data-rank="rank" aria-hidden="true" />
+   */
+  .seal {
+    display: inline-block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+  }
+  .seal[data-rank='1'] { background-image: url('./assets/ui/ui_seal_1.webp'); }
+  .seal[data-rank='2'] { background-image: url('./assets/ui/ui_seal_2.webp'); }
+  .seal[data-rank='3'] { background-image: url('./assets/ui/ui_seal_3.webp'); }
+  .seal[data-rank='4'] { background-image: url('./assets/ui/ui_seal_4.webp'); }
+  .seal[data-rank='5'] { background-image: url('./assets/ui/ui_seal_5.webp'); }
+  /* ── 底部导航 ────────────────────────────────────────────────────
+   * 7 个一级 tab 均分一行。未选中是 45% 白,选中是纯白 + 顶部 2px 指示条 ——
+   * x.ai 的导航不做底色块,靠「明度 + 一条指示线」标出当前位置。
+   */
+  .bottom-nav {
+    @apply grid shrink-0 bg-canvas;
+    border-top: var(--gx-hair) solid var(--gx-hairline);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom);
+    /* 底栏是拇指区的主入口:视觉高度仍紧凑,触控高度不低于 48px */
+    min-height: calc(48px + env(safe-area-inset-bottom));
+  }
+  .tab-btn {
+    @apply flex flex-col items-center gap-0.5 px-0 py-1 text-[10px] text-ink/45 aria-[current=true]:text-ink;
+    position: relative;
+    min-height: 48px;
+    justify-content: center;
+    touch-action: manipulation;
+    transition: color 0.16s ease;
+  }
+  /* 当前页签:顶部一条 16px 宽的白色指示条(不对齐整列,避免像边框) */
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16px;
+    height: 2px;
+    margin-left: -8px;
+    border-radius: var(--gx-pill);
+    background: var(--gx-ink);
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    pointer-events: none;
+  }
+  .tab-btn[aria-current='true']::after {
+    opacity: 1;
+  }
+  .tab-btn:active {
+    transform: scale(0.96);
+  }
+  /* 页签图标:颜色跟随 currentColor;未激活 75% 不透明度,不与标签抢注意 */
+  .tab-ico {
+    opacity: 0.75;
+    transition: opacity 0.16s ease;
+  }
+  .tab-btn[aria-current='true'] .tab-ico {
+    opacity: 1;
+  }
+
+  /* ── 表单件 ──────────────────────────────────────────────────────
+   * 输入框也是胶囊。静止描边 #363a3f,悬停提亮,聚焦变白 —— 不加发光。
+   * select 统一去掉系统外观,右侧用 CSS 画一个 5px 的白色小三角。
+   */
+  .field {
+    @apply w-full text-sm text-ink placeholder:text-mute;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: var(--gx-hair) solid var(--gx-hairline-strong);
+    border-radius: var(--gx-pill);
+    background: var(--gx-canvas);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .field:hover {
+    border-color: rgb(255 255 255 / 0.45);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--gx-ink);
+  }
+  .field:disabled {
+    @apply cursor-not-allowed text-mute;
+    opacity: 0.5;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 28px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gx-ink) 50%),
+      linear-gradient(135deg, var(--gx-ink) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  /* ── 清单行 ──────────────────────────────────────────────────────
+   * 不用表格:条目之间只隔一条发丝,靠留白分组。
+   */
+  .gx-row {
+    @apply flex items-center gap-2 py-2 text-sm text-body;
+    border-bottom: var(--gx-hair) solid var(--gx-hairline);
+  }
+  .gx-row:last-child {
+    border-bottom: 0;
+  }
+  .gx-row-label {
+    @apply text-mute;
+    font-size: 12px;
+  }
+  .gx-row-value {
+    @apply text-ink;
+    font-family: var(--gx-font-mono);
+    font-size: 12px;
+  }
+  /* 说明小字:比正文低一档、行高放宽。全站统一 11px/1.65 ——
+     此前各页手写 text-[10px] leading-relaxed,同一屏能出现 10/11/12 三种注释字号。 */
+  .gx-note {
+    color: var(--gx-mute);
+    font-size: 11px;
+    line-height: 1.65;
+  }
+  /* 卡内嵌块:深一档的面 + 发丝,用于「设备码 / 待载入」这类临时区域 */
+  .gx-inset {
+    padding: 10px;
+    border: var(--gx-hair) solid var(--gx-hairline);
+    border-radius: 6px;
+    background: var(--gx-canvas);
+  }
+
+  /* 卡内条目:比卡片低一档的「行」。此前每处手写 rounded border border-hairline px-2 py-1,
+     同一屏出现四五种内距 —— 收到这一个类,行高与留白由它一处决定。 */
+  .gx-item {
+    padding: 8px 10px;
+    border: var(--gx-hair) solid var(--gx-hairline);
+    border-radius: 6px;
+    background: #141414;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .gx-item--row {
+    padding: 6px 10px;
+  }
+  /* 空位:虚线。与「有内容」的实线形成一眼可辨的两态 */
+  .gx-item.is-empty {
+    border-style: dashed;
+    border-color: var(--gx-hairline-strong);
+    background: transparent;
+  }
+  /* 已选 / 已穿 / 当前:描边提亮 + 极淡白底。不用金色,不发光 */
+  .gx-item.is-on {
+    border-color: rgb(255 255 255 / 0.4);
+    background: rgb(255 255 255 / 0.05);
+  }
+  /* 传世 / 封印这类「特殊来历」的条目:落日橙细边 */
+  .gx-item.is-legend {
+    border-color: rgb(255 122 23 / 0.3);
+  }
+  /* 空状态块:与 .gx-item.is-empty 同形,但居中放一句话 */
+  .gx-empty {
+    padding: 12px 8px;
+    border: var(--gx-hair) dashed var(--gx-hairline-strong);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--gx-mute);
+  }
+
+  /* ── 主页「今日可做」清单 ─────────────────────────────────────────
+   * 抬头一行折叠开关 + 展开后的待办条目 + 今日圆满彩头。
+   * 面、描边与条目形制沿用 .card / .gx-item--row,这里只补排版与语气;
+   * 语气只有三档:可领 = 落日橙、可做 = 白、入口 = 灰 —— 不引第四支色。
+   */
+  .today-card {
+    border-color: var(--gx-hairline-strong);
+  }
+  /* 抬头即折叠开关:整行可点,右侧给出「几项待办 + 展开/收起」 */
+  .today-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .today-head-right {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .today-caret {
+    padding: 1px 7px;
+    border: var(--gx-hair) solid var(--gx-hairline-strong);
+    border-radius: var(--gx-pill);
+    font-family: var(--gx-font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--gx-mute);
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+  .today-head:hover .today-caret {
+    color: var(--gx-ink);
+    border-color: rgb(255 255 255 / 0.55);
+  }
+  /* 一条待办:形制沿用 .gx-item--row,这里只补「徽标 / 正文 / 前往」三段对齐 */
+  .today-row {
+    @apply flex w-full items-center gap-2 text-left;
+  }
+  .today-row:hover {
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  /* 语气徽标:10px 胶囊,只靠文字色与描边色区分,不做底块 */
+  .today-kicker {
+    flex: none;
+    padding: 1px 6px;
+    border: var(--gx-hair) solid rgb(255 255 255 / 0.24);
+    border-radius: var(--gx-pill);
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    color: var(--gx-mute);
+  }
+  .today-kicker[data-tone='claim'] {
+    color: var(--gx-sunset-soft);
+    border-color: rgb(255 122 23 / 0.45);
+  }
+  .today-kicker[data-tone='do'] {
+    color: var(--gx-ink);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .today-title {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--gx-body);
+  }
+  .today-detail {
+    display: block;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--gx-mute);
+  }
+  .today-go {
+    flex: none;
+    font-size: 11px;
+    color: var(--gx-mute);
+  }
+  .today-row:hover .today-go {
+    color: var(--gx-ink);
+  }
+  /* 今日圆满:一条虚线彩头。它是一次性的收束,不与待办条目同形 */
+  .today-perfect {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: var(--gx-hair) dashed var(--gx-hairline-strong);
+    border-radius: 6px;
+  }
+  .today-perfect-name {
+    flex: none;
+    font-size: 11px;
+    color: var(--gx-sunset-soft);
+  }
+  .today-perfect-detail {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    color: var(--gx-mute);
+  }
+
+  /* ── 页面容器 ────────────────────────────────────────────────────
+   * 竖屏贴边;宽屏把行宽收到 42rem 再居中,阅读行长不失控。
+   */
+  .page-wrap {
+    @apply mx-auto w-full;
+    padding: var(--gx-gutter);
+  }
+
+  /* 主页外壳的滚动区与顶栏共用同一横向留白;窄屏时一起收到 10px,
+     不再由 Tailwind 的固定 p-3 把 320px 屏挤住。 */
+  .scroll-pane--shell {
+    padding: var(--gx-gutter);
+  }
+}
+
+/* 320px 级窄屏:顶栏先让出「页面名」,把名号、境界、等级与两枚入口留在一行;
+   同时收窄横向留白,保证 7 格底栏与正文卡片都不挤到贴边。 */
+@media (max-width: 359px) {
+  :root {
+    --gx-gutter: 10px;
+  }
+  .tb-brand {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .tb-page {
+    display: none;
+  }
+}
+
+/* 触屏设备上的次级按钮/选择签:视觉仍紧凑,但最小高度抬到 32~34px,
+   与 6~8px 间距一起避免误触;桌面鼠标环境保持原尺寸。 */
+@media (pointer: coarse) {
+  .btn-sm {
+    min-height: 34px;
+    padding: 5px 10px;
+  }
+  .btn-xs {
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+  .chip-ink {
+    min-height: 32px;
+    padding: 4px 9px;
+  }
+}
+
+@media (min-width: 720px) {
+  .page-wrap {
+    max-width: 42rem;
+  }
+  /* 宽屏不做「手机壳居中」,只把正文行宽收到 42rem:
+     平板横放时卡片不铺满整屏,图鉴长题记不会一行拖到 700px 以上。 */
+  .scroll-pane--shell > * {
+    max-width: 42rem;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* 宽屏顶栏:每条信息行各自收在 42rem,进度条跟着收窄,不铺满整屏 */
+  .top-bar .tb-top,
+  .top-bar .tb-bar,
+  .top-bar .tb-coins {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* 横屏提示:手机被横放(偏矮的横屏)时盖住全屏,引导转回竖屏 */
+.rotate-hint {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .rotate-hint {
+    @apply fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-canvas px-6 text-center;
+  }
+}
+
+/* 路由切换:淡入 + 轻微上浮(像纸页被翻过),离场更快不拖沓。
+   只动 opacity/transform,250~350ms 的窗口里完成,不打断操作。 */
+.fade-enter-active {
+  transition: opacity var(--fx-scene) var(--fx-ease-out), transform var(--fx-scene) var(--fx-ease-out);
+}
+.fade-leave-active {
+  transition: opacity var(--fx-fast) var(--fx-ease-in), transform var(--fx-fast) var(--fx-ease-in);
+}
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* toast 进出:自底部滑入、淡出 */
+.toast-enter-active {
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.22s ease;
+}
+.toast-leave-active {
+  transition: opacity 0.2s ease;
+}
+.toast-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+.toast-leave-to {
+  opacity: 0;
+}
+.toast-move {
+  transition: transform 0.2s ease;
+}
+
+/* ---------- 数值平滑与反馈 ---------- */
+
+/* 数值变化时的微闪:让「涨了」这件事被看见,而不是默默跳一下。
+   x.ai 不用霓虹发光 —— 改成白色提亮再回落,像数字被擦亮了一下。 */
+.value-flash {
+  animation: valueFlash 0.7s ease-out;
+}
+@keyframes valueFlash {
+  0% { color: #ffffff; }
+  100% { color: inherit; }
+}
+
+/* 进度条填充:宽度变化走缓动,避免每秒硬跳 */
+.bar-fill {
+  position: relative;
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+/* 填充前沿:一条 1px 的白线,标出「走到哪了」。
+   旧版是 6px 模糊光斑 —— 那是发光语言,x.ai 只留一道硬边。 */
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 0.5);
+  pointer-events: none;
+}
+
+/* ── 面板进度条(8px 及以上)────────────────────────────────────────
+ * 纯 CSS:轨道 #212327、填充取 --bar-fill。不再接九宫格图集 ——
+ * 图集负责「厚度」,而 x.ai 的条只要一根干净的圆角轨。
+ * 填充色仍由 --bar-fill 决定:语义条(血/缘契/魔气)在类里改色。
+ */
+.bar-gauge {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--gx-hairline);
+}
+.bar-gauge .bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border: 0;
+  background-color: var(--bar-fill, #ffffff);
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+.bar-gauge .bar-fill::after {
+  display: none;
+}
+/* 卡片进场:轻微上浮淡入(列表刷新时不突兀) */
+.rise-in {
+  animation: riseIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── 器物槽位(components/ItemIconSlot.vue) ──────────────────────────
+ * 一枚方形小格,用器物自身的图形做锚点。配色取 --slot-color(默认品质色),
+ * 图形走 currentColor —— 一枚图标在五个品阶下各有各的气色,不必五套图。
+ *
+ * 为什么用 CSS 而不是图集:这条槽位的尺寸只有 24~40px,
+ * 九宫格最小切片 4px 在这么小的格子上会让四角吃掉大半圈边线;
+ * 而它要表达的「品质色」本来就是数据驱动的,图集反而做不成一色一图的乘法。
+ */
+.ilv-slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid var(--gx-hairline-strong);
+  border-radius: 6px;
+  background: #141414;
+  color: var(--slot-color, var(--gx-body));
+}
+.ilv-slot--sm { width: 24px; height: 24px; }
+.ilv-slot--md { width: 32px; height: 32px; }
+.ilv-slot--lg { width: 40px; height: 40px; }
+/* 品质只在图标颜色上体现(一行 2px 的色条太吵,不要) */
+.ilv-slot[style*='--slot-color'] {
+  border-color: color-mix(in srgb, var(--slot-color) 30%, var(--gx-hairline-strong));
+}
+/* 锁定角标:一枚极小的小锁,不抢图形主体的位置 */
+.ilv-slot-lock {
+  position: absolute;
+  right: 1px;
+  top: 0;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--gx-mute);
+}
+/* 器铭角标:一枚极小的「铭」,只在行囊器格左上角出现。
+   它不参与布局、不可点击,锁标仍在右上角,两个角互不遮挡。 */
+.ilv-slot-ink {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  font-size: 9px;
+  font-style: normal;
+  line-height: 1;
+  color: var(--gx-sunset-soft, #e8b37a);
+  text-shadow: 0 0 2px #000;
+  pointer-events: none;
+}
+/* 减少动效档:槽位本身没有动画,这里只保留一条占位说明,
+   免得后来的人以为漏了降级(见本文件末尾的统一降级段)。 */
+
+/* 战报逐行出现 */
+.log-line {
+  animation: logIn 0.18s ease-out both;
+}
+@keyframes logIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/*
+ * 长列表行的「屏外免渲染」:只给确定是长、且行高稳定的列表用(战报就是最典型的一条)。
+ *
+ * 战报每走一行都会整表重算,行数随战斗时长线性涨(一场久战可到两三百行),而可视区
+ * 只容得下十来行 —— 屏外那些行的布局与绘制纯属白做。content-visibility 让浏览器
+ * 跳过屏外行的渲染;contain-intrinsic-size 用行高先占位,滚动条长度不跳
+ * (浏览器首次渲染后会记住真实尺寸,后续按实际高度算)。
+ */
+.cv-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20px;
+}
+
+/* 数字滚动时用它:等宽数字,免得逐帧变化把行宽抖得左右跳 */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 徽标/计数的小弹跳:强化 +1、秘境进一层、拾得物品 —— 「这件事发生了」的一声轻响 */
+.pop-in {
+  animation: popIn 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 逐行入场:配行内 animation-delay 用,让一列东西依次出现而不是整块砸下来。
+   时长要短 —— 结算/事件这类地方行数可到七八行,总时长不能拖过一秒。 */
+.stagger-row {
+  animation: staggerIn 0.26s ease-out both;
+}
+@keyframes staggerIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 弹窗进场/退场 ---------- */
+
+/* 遮罩:纯淡入淡出。退场要快于进场,不然「关掉了」这件事会显得拖沓 */
+.dialog-enter-active { transition: opacity 0.24s ease-out; }
+.dialog-leave-active { transition: opacity 0.16s ease-in; }
+.dialog-enter-from, .dialog-leave-to { opacity: 0; }
+
+/* 卡片:上浮 + 轻微放大。进退场时长分别控制,退场更急 */
+.dialog-enter-active .dialog-card { transition: transform 0.28s cubic-bezier(0.2, 1.1, 0.4, 1), opacity 0.24s ease-out; }
+.dialog-leave-active .dialog-card { transition: transform 0.16s ease-in, opacity 0.16s ease-in; }
+.dialog-enter-from .dialog-card, .dialog-leave-to .dialog-card { opacity: 0; transform: translateY(14px) scale(0.96); }
+
+/* ---------- 技能位选招浮层:自底部升起 ---------- */
+/* 遮罩纯淡入淡出;卡片整体从屏幕下方滑上来。退场更快,不拖沓。 */
+.sheet-enter-active { transition: opacity 0.24s ease-out; }
+.sheet-leave-active { transition: opacity 0.16s ease-in; }
+.sheet-enter-from, .sheet-leave-to { opacity: 0; }
+.sheet-enter-active .sheet-card { transition: transform 0.3s cubic-bezier(0.2, 1.05, 0.4, 1); }
+.sheet-leave-active .sheet-card { transition: transform 0.18s ease-in; }
+.sheet-enter-from .sheet-card, .sheet-leave-to .sheet-card { transform: translateY(100%); }
+
+/* 选招卡片:悬停描边、按下微沉、选中提亮 —— 「选了哪一招」要当场看得见 */
+.skill-card {
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.skill-card:active { transform: scale(0.995); }
+/* 选中 = 白色 1px 内环 + 白 12% 底;x.ai 不做外发光 */
+.skill-card-on {
+  border-color: var(--gx-ink) !important;
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* 战斗中的伤害浮字:短促上浮淡出。
+   时长必须短于 CombatPanel 的步进下限(90ms),否则连播时会糊成一片。 */
+.float-up {
+  animation: floatUp 0.5s ease-out both;
+}
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  25% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+/* 尊重系统「减少动态效果」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .value-flash, .rise-in, .log-line, .pop-in, .stagger-row, .float-up { animation: none; }
+  .app-bg { animation: none; }
+  .bar-fill, .bar-fill::after { transition: none; }
+  .coin-fly i, .breath { animation: none; }
+  .net-gate-dot { animation: none; }
+  .tab-btn:active, .hub-tab:active, .tb-gear:active, .tb-mail:active { transform: none; }
+  .fade-enter-active, .fade-leave-active, .toast-enter-active, .toast-leave-active { transition: none; }
+  .dialog-enter-active, .dialog-leave-active,
+  .dialog-enter-active .dialog-card, .dialog-leave-active .dialog-card { transition: none; }
+  .sheet-enter-active, .sheet-leave-active,
+  .sheet-enter-active .sheet-card, .sheet-leave-active .sheet-card { transition: none; }
+  .skill-card { transition: none; }
+  .skill-card:active { transform: none; }
+  /* 新增动效一并降级:换页轻升、重击屏震、受击环、提示记号条 */
+  .hub-swap > :not(.hub-tabs),
+  .anim-impact,
+  .duel-hit-mark,
+  .toast-line[data-tone='good']::before { animation: none; }
+}
+
+/*
+ * 游戏内「减少动效」开关(设置页)。
+ * 与上面的系统偏好并存:系统管全局,这个管游戏内,两者任一为真即降级。
+ * 用祖先类而非媒体查询 —— 开关是运行时可变的,媒体查询做不到。
+ */
+.fx-reduced .value-flash,
+.fx-reduced .rise-in,
+.fx-reduced .log-line,
+.fx-reduced .pop-in,
+.fx-reduced .stagger-row,
+.fx-reduced .float-up { animation: none !important; }
+.fx-reduced .app-bg { animation: none !important; }
+.fx-reduced .bar-fill { transition: none !important; }
+/* 新增的可点元素(二级页签/顶栏齿轮/顶栏邮件)按下微沉也一并降级 */
+.fx-reduced .hub-tab:active, .fx-reduced .tab-btn:active,
+.fx-reduced .tb-gear:active, .fx-reduced .tb-mail:active { transform: none !important; }
+.fx-reduced .coin-fly i,
+.fx-reduced .breath,
+.fx-reduced .net-gate-dot { animation: none !important; }
+.fx-reduced .dialog-enter-active,
+.fx-reduced .dialog-leave-active,
+.fx-reduced .dialog-enter-active .dialog-card,
+.fx-reduced .dialog-leave-active .dialog-card { transition: none !important; }
+/* 技能位选招浮层:升起与卡片动效一并降级,功能不受影响 */
+.fx-reduced .sheet-enter-active,
+.fx-reduced .sheet-leave-active,
+.fx-reduced .sheet-enter-active .sheet-card,
+.fx-reduced .sheet-leave-active .sheet-card { transition: none !important; }
+.fx-reduced .skill-card { transition: none !important; }
+.fx-reduced .skill-card:active { transform: none !important; }
+/* toast/hint-bar 共用的进出过渡:减少动效时一并降级(系统偏好那一档已在上面媒体查询里) */
+.fx-reduced .toast-enter-active,
+.fx-reduced .toast-leave-active,
+.fx-reduced .toast-move { transition: none !important; }
+/* 新增动效:换页轻升、重击屏震、受击环、提示记号条 */
+.fx-reduced .hub-swap > :not(.hub-tabs),
+.fx-reduced .anim-impact,
+.fx-reduced .duel-hit-mark,
+.fx-reduced .toast-line[data-tone='good']::before { animation: none !important; }
+
+/*
+ * 小字可读性下限。
+ *
+ * 浏览器默认给 <small> 缩到父级的 ~80%,于是「10px 的小字里再套一个小字」
+ * 会算成 8.8px —— 手机上基本看不清(洞府页的驻守名单就是这样)。
+ * 这里把 <small> 钉在一个下限上:父级字够大时它照常缩小,父级已经很小则不再缩。
+ */
+small {
+  font-size: max(0.86em, 10px);
+}
+
+/* ============================================================
+ * 全局氛围层:已按 x.ai 设计语言整体撤除
+ *
+ * 旧版在这里挂「2 团 18px 模糊雾 + 14 粒浮尘」共 16 个无限动画。
+ * x.ai 的画面是静止的:近黑底 + 发丝 + 少量位移过渡,没有氛围粒子。
+ * 撤掉这一层同时兑现两条要求 —— 视觉与设计语言一致,且中低端机不再为
+ * 一层看不见的雾持续跑合成层。类名与 App.vue 中的挂载点一并删除。
+ * ============================================================ */
+
+/* 只有 header / nav 抬到 z-1,把底图层(app-bg,z-0)压到底下。
+   main **刻意不给 z-index**:一旦给,main 就成了层叠上下文,页内那些 fixed 的
+   底部浮层/弹窗(z-40)会被囚在 main 里出不去 —— 而底部导航是同级的 z-1、且在 main
+   之后渲染,于是导航盖在浮层之上,把浮层下半截(包括列表项与安全区留白)整段吃掉。
+   手机上「选招浮层被底部栏遮住」「洞府选单底部点不到」就是这个成因。
+   让 main 保持 z-auto,页内浮层就逃到与 nav 同一层叠上下文里,z-40 稳压 nav 的 z-1。 */
+.app-shell > header,
+.app-shell > nav {
+  position: relative;
+  z-index: 1;
+}
+.app-shell > main {
+  position: relative;
+}
+
+/*
+ * 切后台（App.vue 打 data-app-hidden）时全站动画停转。
+ * 保留这条兜底:页面里仍有少量一次性/往返动画(待战首领脉动、断线呼吸点等),
+ * 页面隐藏时浏览器只是不再出画面,合成层仍在推进 —— 在 WebView 里就是纯耗电。
+ * 只动 animation-play-state:transition(页面切换过渡)不受影响,
+ * 免得切回来时正在进行的过渡被冻在半途。
+ */
+html[data-app-hidden] *,
+html[data-app-hidden] *::before,
+html[data-app-hidden] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 进度条流光:停用 ----------------
+ * 旧的 3.6s 无限流光是一枚持续重绘的斜切高光;x.ai 的进度条是静态的,
+ * 且手游在低端机上最怕「一直在动的小元素」。保留类名以兼容旧模板,但不渲染任何东西。 */
+
+/* ---------- 坊市成交:铜钱飞溅 ---------- */
+/* 买下的一瞬,几枚铜钱从按钮处蹦起散开。容器盖在成交那一行上,不接收事件。
+   x.ai 不做金属高光,故铜钱收成纯白小点 + 极淡的边缘暗化。 */
+.coin-fly {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.coin-fly i {
+  position: absolute;
+  bottom: 6px;
+  left: 62%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+  opacity: 0;
+  animation: coinArc 0.72s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+.coin-fly i:nth-child(1) { --dx: 14px;  --dy: -40px; }
+.coin-fly i:nth-child(2) { --dx: -12px; --dy: -30px; animation-delay: 40ms; }
+.coin-fly i:nth-child(3) { --dx: 26px;  --dy: -20px; animation-delay: 80ms; }
+.coin-fly i:nth-child(4) { --dx: -22px; --dy: -14px; animation-delay: 60ms; }
+.coin-fly i:nth-child(5) { --dx: 6px;   --dy: -50px; animation-delay: 120ms; }
+.coin-fly i:nth-child(6) { --dx: -6px;  --dy: -24px; animation-delay: 20ms; }
+@keyframes coinArc {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(var(--dx, 8px), var(--dy, -30px)) scale(1); opacity: 0; }
+}
+
+/* ---------- 呼吸墨晕(境界卡等静态点缀) ---------- */
+.breath {
+  animation: breath 4.5s ease-in-out infinite;
+}
+@keyframes breath {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* 待战首领的图标脉动:BossAlert 与战场首领卡共用同一份 keyframes。
+   原先两处 scoped 样式各自定义了一份近乎相同的 bossPulse,合并去重。
+   只用 transform/opacity;降级规则见各组件的 fx-reduced/reduced-motion 块。 */
+@keyframes bossPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ============================================================
+ * 顶部常驻信息条(x.ai HUD)
+ *
+ * 三层信息 —— 名号行 / 境界进度 / 资源行。纯 CSS,零图片。
+ * 与旧版「水墨卷轴」的差别:去掉纹理图、渐变底与鎏金字,
+ * 只留近黑底 + 一条发丝下边,信息用等宽小字对齐。
+ * ============================================================ */
+.top-bar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: calc(5px + env(safe-area-inset-top)) var(--gx-gutter) 6px;
+  border-bottom: var(--gx-hair) solid var(--gx-hairline);
+  background: var(--gx-canvas);
+}
+.tb-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.15;
+  min-width: 0;
+}
+.tb-brand {
+  color: var(--gx-ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  white-space: nowrap;
+}
+.tb-page {
+  color: var(--gx-mute);
+  font-family: var(--gx-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding-left: 8px;
+  border-left: var(--gx-hair) solid var(--gx-hairline-strong);
+  white-space: nowrap;
+}
+.tb-realm {
+  margin-left: auto;
+  color: var(--gx-sunset-soft);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.tb-lv {
+  color: rgb(255 255 255 / 0.7);
+  font-family: var(--gx-font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 顶栏入口:三枚 34px 的描边圆钮,同尺寸同语言;邮件右上挂未读点 */
+.tb-gear,
+.tb-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  position: relative;
+  color: rgb(255 255 255 / 0.7);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: var(--gx-hair) solid var(--gx-hairline);
+  border-radius: var(--gx-pill);
+  background: transparent;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+/* 34px 是视觉圆钮;用一圈透明伪元素把可点区域补到 44px,
+   不改顶栏布局,也不影响右上的未读点定位。 */
+.tb-gear::after,
+.tb-mail::after,
+.tb-pause::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: var(--gx-pill);
+}
+.tb-gear:hover,
+.tb-mail:hover {
+  color: var(--gx-ink);
+  border-color: var(--gx-hairline-strong);
+  background: rgb(255 255 255 / 0.06);
+}
+.tb-gear:active,
+.tb-mail:active {
+  transform: scale(0.94);
+  color: var(--gx-ink);
+}
+.tb-mail { position: relative; }
+/* 顶栏暂停入口:被模态闸住时只压暗,仍可点(点了会 toast 说明原因) */
+.tb-pause[aria-disabled='true'] { opacity: 0.32; }
+/* 红点/未读徽标:全站唯一实现。x.ai 只用一枚落日橙的点报「有事」,
+   数态报「几件」;口径在 core/tabDots,这里只管长相。 */
+.ink-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--gx-sunset);
+  pointer-events: none;
+}
+.ink-count {
+  min-width: 13px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: var(--gx-sunset);
+  color: var(--gx-canvas);
+  font-style: normal;
+  font-family: var(--gx-font-mono);
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+}
+/* 顶栏邮件未读:描边取顶栏底色把它从信封上「抠」出来 */
+.tb-mail-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-shadow: 0 0 0 1.5px var(--gx-canvas);
+}
+/* 断线封锁层:强制在线的执行者。
+   z-index 取 60,压过弹层(40)与 toast(50) —— 断线时连提示条都不该飘在上面。
+   pointer-events 保持默认(auto):这一层的存在意义就是「把操作全吃掉」。 */
+.net-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(10 10 10 / 0.96);
+}
+/* 呼吸的点:纯 opacity/transform,降级规则见下方 reduced-motion 与 .fx-reduced 两处 */
+.net-gate-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 auto;
+  border-radius: 9999px;
+  background: var(--gx-sunset);
+  animation: net-gate-breath 1.6s ease-in-out infinite;
+}
+@keyframes net-gate-breath {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+/* 境界进度:一根 3px 的纯白发丝进度,与全站发丝语言一致 */
+.tb-bar {
+  position: relative;
+  height: 3px;
+  margin: 5px 0;
+  border-radius: 9999px;
+  background: var(--gx-hairline);
+  overflow: hidden;
+}
+.tb-bar .bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--gx-ink);
+}
+.tb-bar .bar-fill::after { display: none; }
+.tb-coins {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1px;
+  color: var(--gx-mute);
+  font-family: var(--gx-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.tb-coins::-webkit-scrollbar { display: none; }
+.tb-coin { display: inline-flex; flex: none; align-items: center; gap: 3px; white-space: nowrap; }
+.tb-coin b {
+  color: rgb(255 255 255 / 0.9);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.tb-glyph { font-style: normal; font-size: 9px; color: var(--gx-mute); }
+.tb-vip {
+  margin-left: auto;
+  padding: 0 7px;
+  border: var(--gx-hair) solid var(--gx-hairline);
+  border-radius: var(--gx-pill);
+  color: var(--gx-mute);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+/* 窄屏优先保真实资源位;「VIP 未启」只是占位,不占首屏宽度 */
+@media (max-width: 520px) {
+  .tb-vip { display: none; }
+  /* 六项资源用图形 + 数值排一行:图标已在 data/glyphs 里做好,标签在窄屏是重复信息 */
+  .tb-coin-label { display: none; }
+  .tb-coins { gap: 10px; }
+}
+
+/* ============================================================
+ * 二级页签(一级 tab 内,见 components/TabHub.vue)
+ *
+ * x.ai 的分段控件:一条发丝描边的胶囊槽,选中项垫一层白 12% 的底,
+ * 不做墨晕、不做发光。带图标的页签仍是「上图标、下小字」的竖排小格
+ * (与底部一级页签同构);无图标的保持横排文字。
+ * ============================================================ */
+.hub-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 5px;
+  border: var(--gx-hair) solid var(--gx-hairline);
+  border-radius: var(--gx-pill);
+  background: var(--gx-surface);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-padding: 0 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  /* 页签多于一行时,边缘只留半格。给左右 14px 渐隐,
+     避免 320px 上被截断的「0/22」像一条硬切的口子。 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+.hub-tabs::-webkit-scrollbar { display: none; }
+.hub-tab {
+  position: relative;
+  flex: 1 0 auto;
+  min-width: 3.4rem;
+  min-height: 44px;
+  padding: 6px 11px;
+  border: var(--gx-hair) solid transparent;
+  border-radius: var(--gx-pill);
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.58);
+  scroll-snap-align: center;
+  touch-action: manipulation;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+/* 带图标:竖排一格。行高收到 1 起,让图标与字挤在一格里而不把整条栏杆顶高太多 */
+.hub-tab--icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 3rem;
+  min-height: 44px;
+  padding: 5px 6px;
+  line-height: 1;
+}
+.hub-tab-glyph {
+  opacity: 0.8;
+  transition: opacity 0.16s ease;
+}
+.hub-tab-text { font-size: 10px; letter-spacing: 0.02em; line-height: 1.15; }
+.hub-tab:hover {
+  color: var(--gx-ink);
+  background: rgb(255 255 255 / 0.06);
+}
+.hub-tab:active { transform: scale(0.96); }
+/* 二级页签红点:挂在文字右上,视觉走 .ink-dot,定位留本地 */
+.hub-tab-dot {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  box-shadow: 0 0 0 2px var(--gx-canvas);
+}
+/* 选中:白底 12% + 白 28% 描边 + 纯白文字。靠明度,不靠色相 */
+.hub-tab[aria-current='true'],
+.hub-tab[aria-selected='true'] {
+  color: var(--gx-ink);
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.12);
+}
+.hub-tab[aria-current='true'] .hub-tab-glyph,
+.hub-tab[aria-selected='true'] .hub-tab-glyph {
+  opacity: 1;
+}
+.hub-tab[aria-current='true'] .hub-tab-text,
+.hub-tab[aria-selected='true'] .hub-tab-text {
+  color: var(--gx-ink);
+  font-weight: 600;
+}
+
+/* ============================================================
+ * AI 水墨底图:随一级 tab 切换的一张 720×1073 竖版背景。
+ *
+ * 为什么不 background-attachment:fixed —— 移动端滚动时会抖;改用 fixed 定位层,
+ * 效果等价(视口固定)但走合成器,不抖。这个层压在外壳底色之上、内容(header/main/nav,
+ * z-index:1)之下,并铺一层墨色蒙版保证浅色文字在任何底图上都清晰。
+ *
+ * 图片刻意用 CSS 相对路径 url() 引用:这样 h5 单文件构建(assetsInlineLimit 拉满)与
+ * scripts/single-file.mjs 的兜底内联都能把它们收成 data:image/jpeg;base64,不漏成外部文件。
+ * 全站素材只有 4 张(伙伴/门派/行囊复用 home;渡劫弹窗图在组件内单引)。
+ * ============================================================ */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--gx-canvas);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  /* 切 tab 时淡入(元素带 :key,换键即重放这段动画);降级见 reduced-motion / .fx-reduced */
+  animation: bgFade 0.45s ease both;
+}
+@keyframes bgFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* 墨纱:底图是「内容」不是「装饰」,但 x.ai 的界面要逼近平黑。
+   故把蒙版加厚到 0.86~0.92,底图只留一层可辨的远山/灯火;正文与描边始终立得住。 */
+.app-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-veil, rgb(10 10 10 / 0.88));
+}
+
+/* 逐 tab 底图 + 蒙版浓淡(键映射见 App.vue 的 bgKey) */
+.app-shell[data-bg='home'] { --bg-veil: rgb(10 10 10 / 0.86); }
+.app-shell[data-bg='home'] .app-bg { background-image: url('./assets/ai/bg_home.webp'); }
+.app-shell[data-bg='battle'] { --bg-veil: rgb(10 10 10 / 0.9); }
+.app-shell[data-bg='battle'] .app-bg { background-image: url('./assets/ai/bg_battle.webp'); }
+.app-shell[data-bg='market'] { --bg-veil: rgb(10 10 10 / 0.9); }
+.app-shell[data-bg='market'] .app-bg { background-image: url('./assets/ai/bg_market.webp'); }
+.app-shell[data-bg='dongfu'] { --bg-veil: rgb(10 10 10 / 0.92); }
+.app-shell[data-bg='dongfu'] .app-bg { background-image: url('./assets/ai/bg_dongfu.webp'); }
+
+/* ============================================================
+ * 境界图标(人物 / 修炼 / 突破弹窗):12 张水墨境界图。
+ *
+ * 图只从 CSS 的 url() 引入 —— 单文件构建(scripts/single-file.mjs)只内联 CSS
+ * 里的 url();若在 JS 里 import 图片再绑 <img :src>,产物会漏成外部文件、破坏
+ * 单文件交付。类名统一带 .realm-icon 前缀,避免误伤其它元素的通用类。
+ * 12 个类与 src/data/tables/realmsSpec.ts 的境 id 一一对应(炼气→真仙)。
+ * 静态装饰、无动效,故无需 reduced-motion / .fx-reduced 降级。
+ * ============================================================ */
+.realm-icon {
+  display: inline-block;
+  flex: none;
+  background-color: #141414;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: var(--gx-radius);
+  border: var(--gx-hair) solid var(--gx-hairline);
+  vertical-align: middle;
+}
+/* 未知 id 的中性占位:深面 + 虚线描边,不引图(不报错、不空白破版) */
+.realm-icon--unknown {
+  background-image: none;
+  background-color: var(--gx-surface);
+  border-style: dashed;
+  border-color: var(--gx-hairline-strong);
+}
+.realm-icon.lianqi   { background-image: url('./assets/ai/realm/01_lianqi.jpg'); }
+.realm-icon.zhuji    { background-image: url('./assets/ai/realm/02_zhuji.jpg'); }
+.realm-icon.jindan   { background-image: url('./assets/ai/realm/03_jindan.jpg'); }
+.realm-icon.yuanying { background-image: url('./assets/ai/realm/04_yuanying.jpg'); }
+.realm-icon.huashen  { background-image: url('./assets/ai/realm/05_huashen.jpg'); }
+.realm-icon.lianxu   { background-image: url('./assets/ai/realm/06_lianxu.jpg'); }
+.realm-icon.heti     { background-image: url('./assets/ai/realm/07_heti.jpg'); }
+.realm-icon.dacheng  { background-image: url('./assets/ai/realm/08_dacheng.jpg'); }
+.realm-icon.dujie    { background-image: url('./assets/ai/realm/09_dujie.jpg'); }
+.realm-icon.xianren  { background-image: url('./assets/ai/realm/10_xianren.jpg'); }
+.realm-icon.tianxian { background-image: url('./assets/ai/realm/11_tianxian.jpg'); }
+.realm-icon.zhenxian { background-image: url('./assets/ai/realm/12_zhenxian.jpg'); }
+
+/* ============================================================
+ * 主画面境界横幅(修炼页首屏):每境一张 1280×720 水墨横图铺满整幅,让主画面以图为主。
+ *
+ * 12 张底图与境 id 一一对应(见下方 .realm-hero.<id>),素材离线生成、压成 jpg 后置于
+ * src/assets/ai/realm-hero/ —— 走 CSS url() 是因为单文件 H5 只内联 CSS 里的图(见 art.ts 顶部说明)。
+ * 图上压一层上淡下浓的墨纱,浅色文字与右侧主角立绘才立得住。
+ * 纯静态装饰、无动效,故无需 reduced-motion / .fx-reduced 降级。
+ * ============================================================ */
+.realm-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 212px;
+  flex: none;
+  border-radius: var(--gx-radius);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #141414;
+  background-size: cover;
+  background-position: center;
+  border: var(--gx-hair) solid var(--gx-hairline);
+}
+.realm-hero.lianqi   { background-image: url('./assets/ai/realm-hero/lianqi.webp'); }
+.realm-hero.zhuji    { background-image: url('./assets/ai/realm-hero/zhuji.webp'); }
+.realm-hero.jindan   { background-image: url('./assets/ai/realm-hero/jindan.webp'); }
+.realm-hero.yuanying { background-image: url('./assets/ai/realm-hero/yuanying.webp'); }
+.realm-hero.huashen  { background-image: url('./assets/ai/realm-hero/huashen.webp'); }
+.realm-hero.lianxu   { background-image: url('./assets/ai/realm-hero/lianxu.webp'); }
+.realm-hero.heti     { background-image: url('./assets/ai/realm-hero/heti.webp'); }
+.realm-hero.dacheng  { background-image: url('./assets/ai/realm-hero/dacheng.webp'); }
+.realm-hero.dujie    { background-image: url('./assets/ai/realm-hero/dujie.webp'); }
+.realm-hero.xianren  { background-image: url('./assets/ai/realm-hero/xianren.webp'); }
+.realm-hero.tianxian { background-image: url('./assets/ai/realm-hero/tianxian.webp'); }
+.realm-hero.zhenxian { background-image: url('./assets/ai/realm-hero/zhenxian.webp'); }
+.realm-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(10 10 10 / 0.45) 0%,
+    rgb(10 10 10 / 0.42) 42%,
+    rgb(10 10 10 / 0.94) 100%
+  );
+  pointer-events: none;
+}
+.realm-hero-body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.realm-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.rh-chip {
+  border: var(--gx-hair) solid rgb(255 255 255 / 0.28);
+  background: rgb(10 10 10 / 0.55);
+  color: var(--gx-ink);
+  border-radius: var(--gx-pill);
+  padding: 1px 8px;
+  font-size: 10px;
+}
+.rh-chip-dead {
+  border-color: rgb(255 122 23 / 0.5);
+  background: rgb(10 10 10 / 0.55);
+  color: var(--gx-sunset-soft);
+}
+.realm-hero-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.realm-hero-name {
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--gx-ink);
+}
+.realm-hero-desc {
+  max-width: 15rem;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.62);
+}
+.realm-hero-stats,
+.realm-hero-res {
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.72);
+}
+.realm-hero-res { color: rgb(255 255 255 / 0.52); }
+.realm-hero-stats b,
+.realm-hero-res b { color: var(--gx-sunset-soft); font-weight: 600; }
+.realm-hero-stats .dot,
+.realm-hero-res .dot { margin: 0 3px; color: rgb(255 255 255 / 0.3); }
+.realm-hero-portrait {
+  flex: none;
+  width: 84px;
+  height: 100px;
+  overflow: hidden;
+  border: var(--gx-hair) solid rgb(255 255 255 / 0.28);
+  border-radius: 6px;
+  background: #141414;
+}
+.realm-hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+.realm-hero-guide {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  border: var(--gx-hair) solid rgb(255 255 255 / 0.32);
+  background: rgb(10 10 10 / 0.62);
+  color: var(--gx-ink);
+  border-radius: var(--gx-pill);
+  padding: 1px 8px;
+  font-size: 10px;
+}
+.realm-hero-guide:active { transform: scale(0.97); }
+
+/* ============================================================
+ * 一级页横幅(战斗页 / 坊市页首屏):与境界横幅同构的一张 1024×576 水墨横图。
+ * 素材离线生成、压成 jpg 后置于 src/assets/ai/page-hero/,走 CSS url() —— 单文件
+ * H5 只内联 CSS 里的图(见 art.ts 顶部说明)。图上压上淡下浓墨纱,浅色字立得住。
+ * 纯静态装饰、无动效,故无需 reduced-motion / .fx-reduced 降级。
+ * ============================================================ */
+.page-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 168px;
+  flex: none;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #141414;
+  background-size: cover;
+  background-position: center 38%;
+  border: var(--gx-hair) solid var(--gx-hairline);
+  border-radius: var(--gx-radius);
+}
+.page-hero-battle {
+  background-image: url('./assets/ai/page-hero/battle.webp');
+  /* 血月与残旗在上半部,下压进度条,取位略偏上保住主体 */
+  background-position: center 42%;
+}
+.page-hero-market {
+  background-image: url('./assets/ai/page-hero/market.webp');
+  background-position: center 46%;
+}
+.page-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(10 10 10 / 0.5) 0%,
+    rgb(10 10 10 / 0.44) 38%,
+    rgb(10 10 10 / 0.93) 100%
+  );
+  pointer-events: none;
+}
+.page-hero-body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.page-hero-title {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--gx-ink);
+}
+.page-hero-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.7);
+}
+/* 横幅底部的细进度道(战斗页历练进度用),比卡片版更细一档,不抢图 */
+.page-hero-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--gx-pill);
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* ============================================================
+ * 道侣头像:等阶色圆底 + 人物字(见 PathView「道侣 · 女神与战神」列表)。
+ * 底色与描边由组件用 inline style 按品阶注入(DAOIST_QUALITY_COLORS:
+ * 白/紫/红),此处只负责形制 —— 圆盘、顶部受光、底部压暗的一枚「徽章」。
+ * 纯静态装饰、无动效,故无需 reduced-motion / .fx-reduced 降级。
+ * ============================================================ */
+.daoist-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--gx-canvas);
+  /* 兜底底色:组件没给品阶色时也不裸奔。x.ai 的圆形件是纯色,不加高光球 */
+  background-color: var(--gx-surface-mid);
+}
+
+/* 有立绘:去掉圆底那层高光渐变(它会从透明底后面透出来,糊成一层脏光),只留品阶色描边 */
+.daoist-avatar--art {
+  background-image: none;
+}
+
+.daoist-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+ * .art-avatar —— 通用人物/灵兽头像位(师承、灵兽、同游者)。
+ * 有配图就铺图,无图回退名字首字(与道侣同一套降级纪律)。
+ * 用圆角方框而非圆盘:道侣那枚是「品阶徽章」,这些是「肖像卡」,形制分开更好认。
+ * 纯静态装饰、无动效,故无需 reduced-motion / .fx-reduced 降级。
+ * ============================================================ */
+.art-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border: var(--gx-hair) solid var(--gx-hairline-strong);
+  border-radius: 6px;
+  background: #141414;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.art-avatar-sm { width: 2rem; height: 2rem; font-size: 0.8rem; }
+.art-avatar-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ============================================================
+ * 动效治理层(2026-11-05)
+ *
+ * 时长/缓动收成一套 token,全站新动画只许引用它们 —— 免得一处 0.16s、
+ * 一处 0.45s,同一屏里两种呼吸。所有新动效只碰 opacity / transform,
+ * 交给合成器跑;位移类在 .anim-lite 下要么缩短、要么直接关掉。
+ *
+ * 优先级/冷却的「播不播」由 core/anim.ts 判定,这里只管「怎么播」。
+ * ============================================================ */
+
+:root {
+  --fx-fast: 220ms;
+  --fx-base: 340ms;
+  --fx-scene: 340ms;
+  --fx-slow: 700ms;
+  --fx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fx-ease-spring: cubic-bezier(0.2, 1.35, 0.4, 1);
+  --fx-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---------- 二级页签换页:内容区轻升淡入 ----------
+ * 只动内容,不带上方的 .hub-tabs(页签本身要稳在原地,不然像整页重开)。
+ * 直接子元素依次延迟 0/20/40/60ms,最多拖后 60ms,整段不超过 0.4s。 */
+.hub-swap > :not(.hub-tabs) {
+  animation: hubSwapIn var(--fx-scene) var(--fx-ease-out) both;
+}
+.hub-swap > :not(.hub-tabs):nth-child(2) { animation-delay: 20ms; }
+.hub-swap > :not(.hub-tabs):nth-child(3) { animation-delay: 40ms; }
+.hub-swap > :not(.hub-tabs):nth-child(n + 4) { animation-delay: 60ms; }
+@keyframes hubSwapIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 战斗受击:头像外沿一枚细环,一收即散 ----------
+ * 不加色块、不加模糊:白发丝在近黑底上已经够亮,落日橙只给「我方击中敌方」。 */
+.duel-hit-mark {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: hitMark var(--fx-fast) var(--fx-ease-out) both;
+}
+.duel-hit-mark--sunset { border-color: rgb(255 122 23 / 0.65); }
+@keyframes hitMark {
+  0% { opacity: 0; transform: scale(0.94); }
+  30% { opacity: 1; transform: scale(1.01); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+/* ---------- 重击:整座舞台一记短促位移 ----------
+ * 只在单次伤害超过目标气血两成时触发,由 governor 的 560ms 冷却压住;
+ * 低端档(.anim-lite)与减少动效档直接关掉 —— 整屏位移是最先该牺牲的那个。 */
+.anim-impact {
+  animation: impactShake 320ms var(--fx-ease-out) both;
+  will-change: transform;
+}
+@keyframes impactShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(-4px, 2px, 0); }
+  38% { transform: translate3d(3px, -2px, 0); }
+  58% { transform: translate3d(-2px, 1px, 0); }
+  78% { transform: translate3d(1px, 0, 0); }
+}
+
+/* ---------- 拾得/成功提示:左侧记号条先起身,再落定 ----------
+ * 提示条整体仍走 toast 的进出过渡,这里只给「好」的记号条一个起势,
+ * 让入袋这件事被看见,又不与整条的 transform 抢同一个属性。 */
+.toast-line[data-tone='good']::before {
+  animation: toastMarkIn var(--fx-base) var(--fx-ease-spring) both;
+  transform-origin: center;
+}
+@keyframes toastMarkIn {
+  0% { opacity: 0.25; transform: scaleY(0.25); }
+  55% { opacity: 1; transform: scaleY(1.14); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ---------- 低端档:保留「变了」,砍掉「晃眼」 ---------- */
+.anim-lite .hub-swap > :not(.hub-tabs) {
+  animation-duration: var(--fx-fast);
+  animation-delay: 0ms !important;
+}
+.anim-lite .anim-impact { animation: none !important; }
+.anim-lite .duel-hit-mark { animation-duration: var(--fx-fast); }
+.anim-lite .toast-line[data-tone='good']::before { animation-duration: var(--fx-fast); }
+.anim-lite .stagger-row {
+  animation-duration: var(--fx-fast) !important;
+  animation-delay: 0ms !important;
+}
+.anim-lite .fade-enter-active { transition-duration: var(--fx-fast) !important; }
+
+/* ---------- 关档:与系统「减少动效」/游戏内开关同一口径 ---------- */
+.anim-off .hub-swap > :not(.hub-tabs),
+.anim-off .anim-impact,
+.anim-off .duel-hit-mark,
+.anim-off .toast-line[data-tone='good']::before {
+  animation: none !important;
+}
+
+/* 兜底:off 档把残留的 CSS 过渡也收掉(只影响观感,不影响 transitionend 逻辑) */
+.anim-off *,
+.anim-off *::before,
+.anim-off *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* 游戏内「减少动效」开关(fx-reduced,由 App.vue 打在 html 与外层):
+   与系统偏好同一口径,整屏位移与受击环直接关掉,只留必要淡入。 */
+.fx-reduced .anim-impact,
+.fx-reduced .duel-hit-mark {
+  animation: none !important;
+}
+
+
+
+
