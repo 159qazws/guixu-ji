@@ -1,0 +1,193 @@
+{
+  "setup": true,
+  "entry": {
+    "open": false,
+    "cards": [],
+    "litCards": [],
+    "inscription": false,
+    "inscriptionText": null,
+    "entryText": "灯录 · 已亮 0/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": null,
+    "overflowX": false
+  },
+  "start": {
+    "act": "5",
+    "scene": "rain",
+    "count": "0",
+    "finalText": null,
+    "message": "雨打在檐上，守灯人手里的灯芯湿了半截。",
+    "rainLayer": true,
+    "rainPointerEvents": "none",
+    "shellWithinViewport": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "done": {
+    "act": "5",
+    "scene": "rain",
+    "count": "3",
+    "finalKind": "rain",
+    "finalText": "雨灯已亮雨还在下，檐下这一小块是干的。再入梦离开",
+    "message": "雨灯亮了。雨还在下，灯罩下没有溅到一滴。",
+    "rainLayer": true,
+    "rainPointerEvents": "none",
+    "shellWithinViewport": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "lamp1": {
+    "open": true,
+    "litCount": "1",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "rain"
+    ],
+    "inscription": false,
+    "inscriptionText": null,
+    "entryText": "灯录 · 已亮 1/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "lamp3": {
+    "open": true,
+    "litCount": "3",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "double",
+      "snow",
+      "snow-plus"
+    ],
+    "inscription": false,
+    "inscriptionText": null,
+    "entryText": "灯录 · 已亮 3/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "lamp4": {
+    "open": true,
+    "litCount": "4",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯、雨里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "entryText": "灯录 · 已亮 4/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "lamp4_390": {
+    "open": true,
+    "litCount": "4",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯、雨里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "entryText": "灯录 · 已亮 4/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "lamp4_320": {
+    "open": true,
+    "litCount": "4",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯、雨里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "entryText": "灯录 · 已亮 4/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "lamp4_768": {
+    "open": true,
+    "litCount": "4",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯、雨里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "entryText": "灯录 · 已亮 4/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "rainShort": {
+    "act": "5",
+    "scene": "rain",
+    "count": "0",
+    "finalText": null,
+    "message": "雨打在檐上，守灯人手里的灯芯湿了半截。",
+    "rainLayer": true,
+    "rainPointerEvents": "none",
+    "shellWithinViewport": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "perfRain": {
+    "frames": 120,
+    "avgMs": 16.58,
+    "p95Ms": 16.8,
+    "maxMs": 16.8,
+    "longTasks": 0,
+    "maxLongTask": 0,
+    "domNodes": 369,
+    "heapMB": 26.3
+  },
+  "errors": []
+}

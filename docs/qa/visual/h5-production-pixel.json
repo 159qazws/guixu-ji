@@ -1,0 +1,148 @@
+{
+  "setupOk": true,
+  "entry": {
+    "text": "夜宿荒驿\n3–5 分钟 · 无奖励\n灯下有一场旧梦；只是看看，不取一物。",
+    "overflowX": false
+  },
+  "initial": {
+    "dialog": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "right": 390,
+      "bottom": 844
+    },
+    "shell": {
+      "x": 15,
+      "y": 152.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 375,
+      "bottom": 691.6
+    },
+    "tile": {
+      "x": 176.3,
+      "y": 264.3,
+      "w": 37.3,
+      "h": 37.3,
+      "right": 213.7,
+      "bottom": 301.6
+    },
+    "action": {
+      "x": 26,
+      "y": 527.1,
+      "w": 194,
+      "h": 136,
+      "right": 220,
+      "bottom": 663.1
+    },
+    "dpad": {
+      "x": 228,
+      "y": 527.1,
+      "w": 136,
+      "h": 136,
+      "right": 364,
+      "bottom": 663.1
+    },
+    "dpadButton": {
+      "x": 274,
+      "y": 527.1,
+      "w": 44,
+      "h": 44,
+      "right": 318,
+      "bottom": 571.1
+    },
+    "title": "荒驿灯火 荒驿 · 像素小样 · 3–5 分钟 · 无奖励 离开 天晶碎片 0/3 灯 · 未亮 提灯人守在灯下，灯芯只剩一线。 对话 提灯人守着最后一盏灯。 ↑ ← · → ↓ 点相邻格 / 方向键 / WASD 移动 · Esc 离开",
+    "overflowX": false,
+    "bodyLocked": true
+  },
+  "done": {
+    "done": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "right": 390,
+      "bottom": 844
+    },
+    "replay": {
+      "x": 69.6,
+      "y": 429.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 192,
+      "bottom": 463.1
+    },
+    "leave": {
+      "x": 198,
+      "y": 429.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 320.4,
+      "bottom": 463.1
+    },
+    "count": "3",
+    "lit": "1",
+    "focusReplay": true,
+    "overflowX": false
+  },
+  "closed": {
+    "dialog": false,
+    "bodyOverflow": "",
+    "entryStill": true
+  },
+  "small": {
+    "shell": {
+      "x": 12,
+      "y": 39.3,
+      "w": 296,
+      "h": 489.4,
+      "right": 308,
+      "bottom": 528.7
+    },
+    "tile": {
+      "x": 144.9,
+      "y": 144,
+      "w": 30.2,
+      "h": 30.2,
+      "right": 175.1,
+      "bottom": 174.3
+    },
+    "overflowX": false
+  },
+  "wide": {
+    "shell": {
+      "x": 204,
+      "y": 242.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 564,
+      "bottom": 781.6
+    },
+    "tile": {
+      "x": 365.3,
+      "y": 354.3,
+      "w": 37.3,
+      "h": 37.3,
+      "right": 402.7,
+      "bottom": 391.6
+    },
+    "dpadButton": {
+      "x": 463,
+      "y": 617.1,
+      "w": 44,
+      "h": 44,
+      "right": 507,
+      "bottom": 661.1
+    },
+    "overflowX": false
+  },
+  "strings": {
+    "title": true,
+    "entry": true,
+    "noReward": true,
+    "crystals": true
+  },
+  "errors": []
+}

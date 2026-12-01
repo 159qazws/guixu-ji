@@ -1,0 +1,154 @@
+{
+  "setup": true,
+  "entry390": {
+    "text": "雪灯夜约 3 分钟 · 独立短梦雪压荒驿，扫雪人守着一盏冷灯。",
+    "w": 324,
+    "h": 46
+  },
+  "initial390": {
+    "act": "3",
+    "scene": "snow",
+    "finalDone": false,
+    "shell": {
+      "x": 15,
+      "y": 152.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 375,
+      "bottom": 691.6
+    },
+    "replayBtn": null,
+    "leaveBtn": null,
+    "hud": "火炭 0/2",
+    "lit": "0",
+    "lamps": "0",
+    "lampTotal": "1",
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+  },
+  "final390": {
+    "act": "3",
+    "scene": "snow",
+    "finalDone": true,
+    "finalKind": "snow",
+    "shell": {
+      "x": 15,
+      "y": 152.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 375,
+      "bottom": 691.6
+    },
+    "replayBtn": {
+      "x": 69.6,
+      "y": 429.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 192,
+      "bottom": 463.1
+    },
+    "leaveBtn": {
+      "x": 198,
+      "y": 429.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 320.4,
+      "bottom": 463.1
+    },
+    "hud": "火炭 2/2",
+    "lit": "1",
+    "lamps": "1",
+    "lampTotal": "1",
+    "focusReplay": true,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+  },
+  "final320": {
+    "act": "3",
+    "scene": "snow",
+    "finalDone": true,
+    "finalKind": "snow",
+    "shell": {
+      "x": 12,
+      "y": 39.3,
+      "w": 296,
+      "h": 489.4,
+      "right": 308,
+      "bottom": 528.7
+    },
+    "replayBtn": {
+      "x": 33,
+      "y": 291.1,
+      "w": 124,
+      "h": 34,
+      "right": 157,
+      "bottom": 325.1
+    },
+    "leaveBtn": {
+      "x": 163,
+      "y": 291.1,
+      "w": 124,
+      "h": 34,
+      "right": 287,
+      "bottom": 325.1
+    },
+    "hud": "火炭 2/2",
+    "lit": "1",
+    "lamps": "1",
+    "lampTotal": "1",
+    "focusReplay": true,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+  },
+  "initial320": {
+    "act": "3",
+    "scene": "snow",
+    "finalDone": false,
+    "shell": {
+      "x": 12,
+      "y": 39.3,
+      "w": 296,
+      "h": 489.4,
+      "right": 308,
+      "bottom": 528.7
+    },
+    "replayBtn": null,
+    "leaveBtn": null,
+    "hud": "火炭 0/2",
+    "lit": "0",
+    "lamps": "0",
+    "lampTotal": "1",
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+  },
+  "initial768": {
+    "act": "3",
+    "scene": "snow",
+    "finalDone": false,
+    "shell": {
+      "x": 204,
+      "y": 242.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 564,
+      "bottom": 781.6
+    },
+    "replayBtn": null,
+    "leaveBtn": null,
+    "hud": "火炭 0/2",
+    "lit": "0",
+    "lamps": "0",
+    "lampTotal": "1",
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+  },
+  "errors": []
+}

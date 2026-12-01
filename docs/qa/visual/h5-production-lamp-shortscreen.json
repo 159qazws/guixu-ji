@@ -1,0 +1,100 @@
+{
+  "setup": true,
+  "top": {
+    "viewport": {
+      "w": 320,
+      "h": 420
+    },
+    "shell": {
+      "top": 12,
+      "bottom": 408,
+      "left": 12,
+      "right": 308,
+      "h": 396
+    },
+    "head": {
+      "top": 25,
+      "bottom": 78.5,
+      "left": 13,
+      "right": 307,
+      "h": 53.5
+    },
+    "close": {
+      "top": 37,
+      "bottom": 69,
+      "left": 255,
+      "right": 295,
+      "h": 32
+    },
+    "scrollHeight": 414,
+    "clientHeight": 394,
+    "scrollable": true,
+    "shellWithinViewport": true,
+    "closeWithinViewport": true,
+    "stickyHeading": "sticky",
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true,
+    "inscription": true,
+    "scrollTop": 0
+  },
+  "bottom": {
+    "viewport": {
+      "w": 320,
+      "h": 420
+    },
+    "shell": {
+      "top": 12,
+      "bottom": 408,
+      "left": 12,
+      "right": 308,
+      "h": 396
+    },
+    "head": {
+      "top": 25,
+      "bottom": 78.5,
+      "left": 13,
+      "right": 307,
+      "h": 53.5
+    },
+    "close": {
+      "top": 37,
+      "bottom": 69,
+      "left": 255,
+      "right": 295,
+      "h": 32
+    },
+    "scrollHeight": 414,
+    "clientHeight": 394,
+    "scrollable": true,
+    "shellWithinViewport": true,
+    "closeWithinViewport": true,
+    "stickyHeading": "sticky",
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true,
+    "inscription": true,
+    "scrollTop": 20
+  },
+  "closed": {
+    "viewport": {
+      "w": 320,
+      "h": 420
+    },
+    "shell": null,
+    "head": null,
+    "close": null,
+    "scrollHeight": null,
+    "clientHeight": null,
+    "scrollable": false,
+    "shellWithinViewport": false,
+    "closeWithinViewport": false,
+    "stickyHeading": null,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": false,
+    "inscription": false,
+    "scrollTop": null
+  },
+  "errors": []
+}

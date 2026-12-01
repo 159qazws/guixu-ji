@@ -1,0 +1,24 @@
+{
+  "before": {
+    "shell": {
+      "top": 26.4,
+      "bottom": 393.6,
+      "clientH": 365,
+      "scrollH": 365
+    },
+    "fits": true,
+    "scrollable": false,
+    "dpadVisible": true,
+    "bodyLocked": true
+  },
+  "after": {
+    "shellScrollTop": 0,
+    "dpad": {
+      "top": 340.6,
+      "bottom": 384.6
+    },
+    "dpadReachable": true
+  },
+  "walked": "4,1",
+  "errors": []
+}

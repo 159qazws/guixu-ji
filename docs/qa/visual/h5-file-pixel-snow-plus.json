@@ -1,0 +1,57 @@
+{
+  "boot": {
+    "title": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+    "setup": true
+  },
+  "snowFinal": {
+    "act": "3",
+    "scene": "snow",
+    "hud": "火炭 2/2",
+    "lamps": "1",
+    "lampTotal": "1",
+    "lit": "1",
+    "finalDone": true,
+    "finalKind": "snow",
+    "focusSnowPlus": true,
+    "focusReplay": false,
+    "overflowX": false
+  },
+  "initial": {
+    "act": "4",
+    "scene": "snow-plus",
+    "hud": "火炭 0/3",
+    "lamps": "0",
+    "lampTotal": "1",
+    "lit": "0",
+    "finalDone": false,
+    "focusSnowPlus": false,
+    "focusReplay": false,
+    "overflowX": false
+  },
+  "final": {
+    "act": "4",
+    "scene": "snow-plus",
+    "hud": "火炭 3/3",
+    "lamps": "1",
+    "lampTotal": "1",
+    "lit": "1",
+    "finalDone": true,
+    "finalKind": "snow-plus",
+    "focusSnowPlus": false,
+    "focusReplay": true,
+    "overflowX": false
+  },
+  "replay": {
+    "act": "4",
+    "scene": "snow-plus",
+    "hud": "火炭 0/3",
+    "lamps": "0",
+    "lampTotal": "1",
+    "lit": "0",
+    "finalDone": false,
+    "focusSnowPlus": false,
+    "focusReplay": false,
+    "overflowX": false
+  },
+  "errors": []
+}

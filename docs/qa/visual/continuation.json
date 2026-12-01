@@ -1,0 +1,1395 @@
+{
+  "soil": [
+    {
+      "size": "320x568",
+      "started": true,
+      "ask": "荒驿问土\n土贡 2 味 · 二选一\n寻常灵草\n1 品 · 炼丹\n问土取此味 ×1 · 只取一味，问过不再补\n妖兽皮\n2 品 · 炼器\n问土取此味 ×1 · 只取一味，问过不再补\n驿卒只报土产，不问来路；只取一味，问过不再补。",
+      "tributes": 2,
+      "askActions": [
+        "m_herb_common",
+        "m_beast_hide"
+      ],
+      "askAction": "寻常灵草\n1 品 · 炼丹\n问土取此味 ×1 · 只取一味，问过不再补",
+      "overflowX": false,
+      "asked": null,
+      "errors": []
+    },
+    {
+      "size": "390x844",
+      "started": true,
+      "ask": "荒驿问土\n土贡 2 味 · 二选一\n寻常灵草\n1 品 · 炼丹\n问土取此味 ×1 · 只取一味，问过不再补\n妖兽皮\n2 品 · 炼器\n问土取此味 ×1 · 只取一味，问过不再补\n驿卒只报土产，不问来路；只取一味，问过不再补。",
+      "tributes": 2,
+      "askActions": [
+        "m_herb_common",
+        "m_beast_hide"
+      ],
+      "askAction": "寻常灵草\n1 品 · 炼丹\n问土取此味 ×1 · 只取一味，问过不再补",
+      "overflowX": false,
+      "asked": {
+        "received": "m_beast_hide",
+        "count": 1,
+        "pending": null,
+        "again": {
+          "action": false,
+          "asked": "已问过 · 得「妖兽皮」×1 · 此地不再重复",
+          "count": 1
+        }
+      },
+      "errors": []
+    }
+  ],
+  "full": {
+    "all": 21,
+    "seal": "地脉全录 · 二十一处",
+    "title": "称号「地脉全录」已入称号图鉴，可在「称号」页佩戴；不增属性，只记你走过。",
+    "summaryTail": "贡 42 / 42\n二十一处地脉已全录，土贡与地脉人物也尽在册中。支线与名场不记。\n地脉全录 · 二十一处\n称号「地脉全录」已入称号图鉴，可在「称号」页佩戴；不增属性，只记你走过。\n展卷 · 地脉全录",
+    "progress": "100",
+    "overflowX": false,
+    "nav": {
+      "h": 49,
+      "bottom": 844
+    },
+    "atlas": {
+      "390x844": {
+        "visible": true,
+        "regions": 21,
+        "keepers": 21,
+        "tributes": 42,
+        "lines": 126,
+        "closeVisible": true,
+        "overflowX": false,
+        "scroller": {
+          "top": 0,
+          "h": 712,
+          "total": 7911
+        },
+        "box": {
+          "x": 8,
+          "y": 31.3,
+          "w": 374,
+          "h": 793.4,
+          "right": 382,
+          "bottom": 824.7
+        }
+      },
+      "320x568": {
+        "visible": true,
+        "regions": 21,
+        "keepers": 21,
+        "tributes": 42,
+        "lines": 126,
+        "closeVisible": true,
+        "overflowX": false,
+        "scroller": {
+          "top": 0,
+          "h": 452,
+          "total": 9325
+        },
+        "box": {
+          "x": 8,
+          "y": 23,
+          "w": 304,
+          "h": 533.9,
+          "right": 312,
+          "bottom": 557
+        },
+        "bottom": {
+          "scrolled": 8873,
+          "total": 9325,
+          "lastRegionVisible": true
+        }
+      }
+    },
+    "errors": []
+  },
+  "fuel": [
+    {
+      "size": "320x568",
+      "injected": true,
+      "before": {
+        "bar": "土贡代矿\n不用土贡\n选择 ▾",
+        "trigger": "不用土贡\n选择 ▾",
+        "oreNeed": "5",
+        "btn": "锻造(矿 5 · 石 18)",
+        "overflowX": false
+      },
+      "sheet": {
+        "title": "选择入炉土贡 · 炼器 共 2 项\n收起 ▾\n不入炉\n当前\n本炉按原方扣料\n不耗土贡,资格留着\n「妖兽皮」\n2 品 · 囊中 1 · 余 1 次\n代 1 枚矿石",
+        "options": [
+          "",
+          "m_beast_hide"
+        ],
+        "nativeSelect": 0
+      },
+      "picked": {
+        "trigger": "「妖兽皮」余 1\n选择 ▾",
+        "oreNeed": "4",
+        "btn": "锻造(矿 4 · 石 18)",
+        "tributeNote": "· 土贡「妖兽皮」代 1 矿"
+      },
+      "afterForge": {
+        "ore": 0,
+        "tribute": 0,
+        "used": 1,
+        "items": 1
+      },
+      "pillBefore": {
+        "bar": "土贡代料\n土贡不入炉\n选择 ▾",
+        "trigger": "土贡不入炉\n选择 ▾",
+        "detail": "丹方详情 · 聚气丹\n下品 · 需境界 炼气\n功效 服下即涨修为,等效闭关 1 刻;至多补满本级所需的一半,溢出不入账。\n所需材料\n灵草通用\n×5\n获取途径:挂机产出 / 历练\n灵石按阶计价\n1.2\n获取途径:通兑货币(坊市 / 历练)\n开炉需境界 ≥ 炼气、丹炉等次 ≥ 1;校验通过即必成(无随机判定),材料一次扣清,成丹即时入囊。\n成丹:「聚气丹」×1(下品)"
+      },
+      "pillAfter": {
+        "trigger": "「寻常灵草」余 1\n选择 ▾",
+        "active": "本炉以土贡「寻常灵草」代 1 株通用灵草,具名灵材与灵石照价。",
+        "detail": "丹方详情 · 聚气丹\n下品 · 需境界 炼气\n功效 服下即涨修为,等效闭关 1 刻;至多补满本级所需的一半,溢出不入账。\n所需材料\n灵草通用\n×4\n获取途径:挂机产出 / 历练\n土贡·寻常灵草1 品\n×1\n获取途径:荒驿问土 / 代一株灵草\n灵石按阶计价\n1.2\n获取途径:通兑货币(坊市 / 历练)\n本炉以土贡「寻常灵草」代 1 株通用灵草,具名灵材与灵石照价。\n开炉需境界 ≥ 炼气、丹炉等次 ≥ 1;校验通过即必成(无随机判定),材料一次扣清,成丹即时入囊。\n成丹:「聚气丹」×1(下品)",
+        "overflowX": false
+      },
+      "chronicle": {
+        "stats": "土贡入炉小志 · 可入炉资格 32 次 · 已用 1 次 · 余 31 次",
+        "scribeStats": "土贡代纸小志 · 可代纸资格 9 次 · 已用 0 次 · 余 9 次",
+        "herb": "土贡入炉小志 · 炼丹门\n已用 0/1 · 余 1\n土贡产地 · 苍梧林海。代 1 株通用灵草；每炉耗 1 件，转世重记。",
+        "hide": "土贡入炉小志 · 炼器门\n已用 1/1 · 已用尽\n土贡产地 · 苍梧林海。代 1 枚矿石；每炉耗 1 件，转世重记。",
+        "pageTrue": "土贡代纸小志 · 抄经门\n已用 0/3 · 余 3\n土贡产地 · 蚀魂幽涧 / 帖背滩 / 空白巷。代 1 张真解残章；每抄 1 张耗 1 件，转世重记。",
+        "sign": "土贡原用 · 落签天晶；混元天晶本身就是落签料，不另开代朱，不重复记账。",
+        "fuelRows": 28,
+        "scribeRows": 3,
+        "pageRows": 32,
+        "overflowX": false
+      },
+      "scribe": {
+        "setup": true,
+        "before": {
+          "card": "闭关参悟\n「断潮剑典」第 2 层\n9 刻\n闭关期间无法外出历练\n中断参悟\n抄经(残页换参悟时辰)\n残页 ×0\n抵 30 息\n土贡代纸 · 1 味\n真解残章 ×0\n抵 120 息\n土贡代纸 · 1 味\n仙篆残页 ×0\n抵 480 息\n土贡代纸 · 1 味",
+          "open": [
+            "1",
+            "2",
+            "3"
+          ],
+          "pages": 0,
+          "nativeSelect": 0,
+          "overflowX": false
+        },
+        "sheet": {
+          "title": "以土贡代纸 · 残页 抵 30 息 · 共 1 味\n收起 ▾\n「残页」2 品 · 土贡\n囊中 1 · 余 3 次 · 代 1 张残页\n抄此张 ›",
+          "options": [
+            "m_page_old"
+          ],
+          "nativeSelect": 0
+        },
+        "after": {
+          "pageOld": 0,
+          "pageTrue": 1,
+          "used": 1,
+          "normalPage": 0,
+          "sheet": 0,
+          "card": "闭关参悟\n「断潮剑典」第 2 层\n9 刻\n闭关期间无法外出历练\n中断参悟\n抄经(残页换参悟时辰)\n残页 ×0\n抵 30 息\n真解残章 ×0\n抵 120 息\n土贡代纸 · 1 味\n仙篆残页 ×0\n抵 480 息\n土贡代纸 · 1 味"
+        }
+      },
+      "errors": []
+    },
+    {
+      "size": "390x844",
+      "injected": true,
+      "before": {
+        "bar": "土贡代矿\n不用土贡\n选择 ▾",
+        "trigger": "不用土贡\n选择 ▾",
+        "oreNeed": "5",
+        "btn": "锻造(矿 5 · 石 18)",
+        "overflowX": false
+      },
+      "sheet": {
+        "title": "选择入炉土贡 · 炼器 共 2 项\n收起 ▾\n不入炉\n当前\n本炉按原方扣料\n不耗土贡,资格留着\n「妖兽皮」\n2 品 · 囊中 1 · 余 1 次\n代 1 枚矿石",
+        "options": [
+          "",
+          "m_beast_hide"
+        ],
+        "nativeSelect": 0
+      },
+      "picked": {
+        "trigger": "「妖兽皮」余 1\n选择 ▾",
+        "oreNeed": "4",
+        "btn": "锻造(矿 4 · 石 18)",
+        "tributeNote": "· 土贡「妖兽皮」代 1 矿"
+      },
+      "afterForge": {
+        "ore": 0,
+        "tribute": 0,
+        "used": 1,
+        "items": 1
+      },
+      "pillBefore": {
+        "bar": "土贡代料\n土贡不入炉\n选择 ▾",
+        "trigger": "土贡不入炉\n选择 ▾",
+        "detail": "丹方详情 · 聚气丹\n下品 · 需境界 炼气\n功效 服下即涨修为,等效闭关 1 刻;至多补满本级所需的一半,溢出不入账。\n所需材料\n灵草通用\n×5\n获取途径:挂机产出 / 历练\n灵石按阶计价\n1.2\n获取途径:通兑货币(坊市 / 历练)\n开炉需境界 ≥ 炼气、丹炉等次 ≥ 1;校验通过即必成(无随机判定),材料一次扣清,成丹即时入囊。\n成丹:「聚气丹」×1(下品)"
+      },
+      "pillAfter": {
+        "trigger": "「寻常灵草」余 1\n选择 ▾",
+        "active": "本炉以土贡「寻常灵草」代 1 株通用灵草,具名灵材与灵石照价。",
+        "detail": "丹方详情 · 聚气丹\n下品 · 需境界 炼气\n功效 服下即涨修为,等效闭关 1 刻;至多补满本级所需的一半,溢出不入账。\n所需材料\n灵草通用\n×4\n获取途径:挂机产出 / 历练\n土贡·寻常灵草1 品\n×1\n获取途径:荒驿问土 / 代一株灵草\n灵石按阶计价\n1.2\n获取途径:通兑货币(坊市 / 历练)\n本炉以土贡「寻常灵草」代 1 株通用灵草,具名灵材与灵石照价。\n开炉需境界 ≥ 炼气、丹炉等次 ≥ 1;校验通过即必成(无随机判定),材料一次扣清,成丹即时入囊。\n成丹:「聚气丹」×1(下品)",
+        "overflowX": false
+      },
+      "chronicle": {
+        "stats": "土贡入炉小志 · 可入炉资格 32 次 · 已用 1 次 · 余 31 次",
+        "scribeStats": "土贡代纸小志 · 可代纸资格 9 次 · 已用 0 次 · 余 9 次",
+        "herb": "土贡入炉小志 · 炼丹门\n已用 0/1 · 余 1\n土贡产地 · 苍梧林海。代 1 株通用灵草；每炉耗 1 件，转世重记。",
+        "hide": "土贡入炉小志 · 炼器门\n已用 1/1 · 已用尽\n土贡产地 · 苍梧林海。代 1 枚矿石；每炉耗 1 件，转世重记。",
+        "pageTrue": "土贡代纸小志 · 抄经门\n已用 0/3 · 余 3\n土贡产地 · 蚀魂幽涧 / 帖背滩 / 空白巷。代 1 张真解残章；每抄 1 张耗 1 件，转世重记。",
+        "sign": "土贡原用 · 落签天晶；混元天晶本身就是落签料，不另开代朱，不重复记账。",
+        "fuelRows": 28,
+        "scribeRows": 3,
+        "pageRows": 32,
+        "overflowX": false
+      },
+      "scribe": {
+        "setup": true,
+        "before": {
+          "card": "闭关参悟\n「断潮剑典」第 2 层\n9 刻\n闭关期间无法外出历练\n中断参悟\n抄经(残页换参悟时辰)\n残页 ×0\n抵 30 息\n土贡代纸 · 1 味\n真解残章 ×0\n抵 120 息\n土贡代纸 · 1 味\n仙篆残页 ×0\n抵 480 息\n土贡代纸 · 1 味",
+          "open": [
+            "1",
+            "2",
+            "3"
+          ],
+          "pages": 0,
+          "nativeSelect": 0,
+          "overflowX": false
+        },
+        "sheet": {
+          "title": "以土贡代纸 · 残页 抵 30 息 · 共 1 味\n收起 ▾\n「残页」2 品 · 土贡\n囊中 1 · 余 3 次 · 代 1 张残页\n抄此张 ›",
+          "options": [
+            "m_page_old"
+          ],
+          "nativeSelect": 0
+        },
+        "after": {
+          "pageOld": 0,
+          "pageTrue": 1,
+          "used": 1,
+          "normalPage": 0,
+          "sheet": 0,
+          "card": "闭关参悟\n「断潮剑典」第 2 层\n9 刻\n闭关期间无法外出历练\n中断参悟\n抄经(残页换参悟时辰)\n残页 ×0\n抵 30 息\n真解残章 ×0\n抵 120 息\n土贡代纸 · 1 味\n仙篆残页 ×0\n抵 480 息\n土贡代纸 · 1 味"
+        }
+      },
+      "errors": []
+    }
+  ],
+  "inscription": [
+    {
+      "size": "320x568",
+      "seeded": {
+        "uid": "qa-sign-inscription",
+        "crystal": 1
+      },
+      "before": {
+        "panel": "签名\n未签\n天晶 1\n落签(晶 1)\n一经落签,永久绑定此器,不可改不可删\n器铭「东头土贡之晶」· 不另扣料",
+        "checkbox": true,
+        "crystal": 1,
+        "nativeSelect": 0,
+        "mark": 0,
+        "overflowX": false
+      },
+      "after": {
+        "sign": {
+          "text": "归墟",
+          "level": 1,
+          "inscription": {
+            "regionId": "r_dongtou",
+            "materialId": "m_hunyuan_crystal"
+          }
+        },
+        "crystal": 0,
+        "inscription": "器铭 · 曾受东头土贡之晶",
+        "inscriptionRegion": "r_dongtou",
+        "checkbox": false,
+        "panel": "签名\n「归墟」 · +1/30\n天晶 0\n器铭 · 曾受东头土贡之晶\n升阶(晶 1)\n每级三维 +1% · 签名不可传承",
+        "nativeSelect": 0,
+        "mark": 1,
+        "overflowX": false
+      },
+      "errors": []
+    },
+    {
+      "size": "390x844",
+      "seeded": {
+        "uid": "qa-sign-inscription",
+        "crystal": 1
+      },
+      "before": {
+        "panel": "签名\n未签\n天晶 1\n落签(晶 1)\n一经落签,永久绑定此器,不可改不可删\n器铭「东头土贡之晶」· 不另扣料",
+        "checkbox": true,
+        "crystal": 1,
+        "nativeSelect": 0,
+        "mark": 0,
+        "overflowX": false
+      },
+      "after": {
+        "sign": {
+          "text": "归墟",
+          "level": 1,
+          "inscription": {
+            "regionId": "r_dongtou",
+            "materialId": "m_hunyuan_crystal"
+          }
+        },
+        "crystal": 0,
+        "inscription": "器铭 · 曾受东头土贡之晶",
+        "inscriptionRegion": "r_dongtou",
+        "checkbox": false,
+        "panel": "签名\n「归墟」 · +1/30\n天晶 0\n器铭 · 曾受东头土贡之晶\n升阶(晶 1)\n每级三维 +1% · 签名不可传承",
+        "nativeSelect": 0,
+        "mark": 1,
+        "overflowX": false
+      },
+      "errors": []
+    }
+  ],
+  "pixelQuest": {
+    "updatedAt": "2026-12-01",
+    "prod": {
+      "setupOk": true,
+      "entry": {
+        "text": "夜宿荒驿\n3–5 分钟 · 无奖励\n灯下有一场旧梦；只是看看，不取一物。",
+        "overflowX": false
+      },
+      "initial": {
+        "dialog": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "right": 390,
+          "bottom": 844
+        },
+        "shell": {
+          "x": 15,
+          "y": 152.4,
+          "w": 360,
+          "h": 539.1,
+          "right": 375,
+          "bottom": 691.6
+        },
+        "tile": {
+          "x": 176.3,
+          "y": 264.3,
+          "w": 37.3,
+          "h": 37.3,
+          "right": 213.7,
+          "bottom": 301.6
+        },
+        "action": {
+          "x": 26,
+          "y": 527.1,
+          "w": 194,
+          "h": 136,
+          "right": 220,
+          "bottom": 663.1
+        },
+        "dpad": {
+          "x": 228,
+          "y": 527.1,
+          "w": 136,
+          "h": 136,
+          "right": 364,
+          "bottom": 663.1
+        },
+        "dpadButton": {
+          "x": 274,
+          "y": 527.1,
+          "w": 44,
+          "h": 44,
+          "right": 318,
+          "bottom": 571.1
+        },
+        "title": "荒驿灯火 荒驿 · 像素小样 · 3–5 分钟 · 无奖励 离开 天晶碎片 0/3 灯 · 未亮 提灯人守在灯下，灯芯只剩一线。 对话 提灯人守着最后一盏灯。 ↑ ← · → ↓ 点相邻格 / 方向键 / WASD 移动 · Esc 离开",
+        "overflowX": false,
+        "bodyLocked": true
+      },
+      "done": {
+        "done": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "right": 390,
+          "bottom": 844
+        },
+        "replay": {
+          "x": 69.6,
+          "y": 429.1,
+          "w": 122.4,
+          "h": 34,
+          "right": 192,
+          "bottom": 463.1
+        },
+        "leave": {
+          "x": 198,
+          "y": 429.1,
+          "w": 122.4,
+          "h": 34,
+          "right": 320.4,
+          "bottom": 463.1
+        },
+        "count": "3",
+        "lit": "1",
+        "focusReplay": true,
+        "overflowX": false
+      },
+      "closed": {
+        "dialog": false,
+        "bodyOverflow": "",
+        "entryStill": true
+      },
+      "small": {
+        "shell": {
+          "x": 12,
+          "y": 39.3,
+          "w": 296,
+          "h": 489.4,
+          "right": 308,
+          "bottom": 528.7
+        },
+        "tile": {
+          "x": 144.9,
+          "y": 144,
+          "w": 30.2,
+          "h": 30.2,
+          "right": 175.1,
+          "bottom": 174.3
+        },
+        "overflowX": false
+      },
+      "wide": {
+        "shell": {
+          "x": 204,
+          "y": 242.4,
+          "w": 360,
+          "h": 539.1,
+          "right": 564,
+          "bottom": 781.6
+        },
+        "tile": {
+          "x": 365.3,
+          "y": 354.3,
+          "w": 37.3,
+          "h": 37.3,
+          "right": 402.7,
+          "bottom": 391.6
+        },
+        "dpadButton": {
+          "x": 463,
+          "y": 617.1,
+          "w": 44,
+          "h": 44,
+          "right": 507,
+          "bottom": 661.1
+        },
+        "overflowX": false
+      },
+      "strings": {
+        "title": true,
+        "entry": true,
+        "noReward": true,
+        "crystals": true
+      },
+      "errors": []
+    },
+    "file": {
+      "boot": {
+        "title": "归墟纪 · 一念归墟 一念开天",
+        "text": "归墟纪\n\n一念归墟 · 一念开天 —— 文字修仙放置\n\n踏入仙途\n归墟纪\n\n诸水皆归 · 一念开天\n\n点击任意处进入",
+        "imgs": "0/0"
+      },
+      "setup": true,
+      "initial": {
+        "shell": {
+          "x": 12,
+          "y": 109.8,
+          "w": 336,
+          "h": 520.5,
+          "right": 348,
+          "bottom": 630.2
+        },
+        "tile": {
+          "x": 162.7,
+          "y": 218.9,
+          "w": 34.7,
+          "h": 34.7,
+          "right": 197.3,
+          "bottom": 253.6
+        },
+        "overflowX": false,
+        "bodyLocked": true,
+        "title": "荒驿灯火 荒驿 · 像素小样 · 3–5 分钟 · 无奖励 离开 天晶碎片 0/3 灯 · 未亮 提灯人守在灯下，灯芯只剩一线。 对话 提灯人守着最后一盏灯。 ↑ ← · → ↓ 点相邻格 / 方向键"
+      },
+      "done": {
+        "count": "3",
+        "lit": "1",
+        "focusReplay": true,
+        "overflowX": false
+      },
+      "errors": []
+    },
+    "settings": {
+      "before": {
+        "sectionText": "荒驿灯火 / PIXEL 纯口味 · 无奖励 荒驿问土后的「夜宿荒驿」入口 已开启 关闭只隐藏荒驿里的像素小样入口,土贡照常可问、主线与奖励完全不受影响。 小样本身不发灵石/土贡/道韵/修为,也不写玩法进度;重开一次即从头开始。",
+        "buttonText": "已开启",
+        "pressed": "true",
+        "section": {
+          "x": 12,
+          "y": 350.5,
+          "w": 366,
+          "h": 168.7,
+          "bottom": 519.2
+        },
+        "overflowX": false
+      },
+      "off": {
+        "buttonText": "已关闭",
+        "pressed": "false",
+        "store": false
+      },
+      "persisted": {
+        "stored": false,
+        "key": "{\"battleSpeed\":1,\"autoRecycleRank\":0,\"reduceFx\":false,\"sfxOn\":false,\"sfxVol\":1,\"bgmOn\":false,\"bgmVol\":1,\"autoSave\":true,\"autoSaveSec\":15,\"autoConfirmEvent\":false,\"pixelQuestOn\":false,\"fogOn\":true,\"fogOpacity\":1,\"fogRefreshMs\":160,\"combatPolicy\":null}"
+      },
+      "entryOff": {
+        "entry": false,
+        "overflowX": false
+      },
+      "on": {
+        "buttonText": "已开启",
+        "pressed": "true",
+        "store": true
+      },
+      "entryOn": {
+        "entry": true,
+        "text": "夜宿荒驿\n3–5 分钟 · 无奖励\n灯下有一场旧梦；只是看看，不取一物。",
+        "overflowX": false
+      },
+      "small": {
+        "section": {
+          "x": 10,
+          "y": 213.8,
+          "w": 300,
+          "h": 165.4,
+          "bottom": 379.2
+        },
+        "buttonText": "已开启",
+        "overflowX": false
+      },
+      "errors": []
+    },
+    "double": {
+      "prod": {
+        "setup": true,
+        "first390": {
+          "act": "1",
+          "firstDone": true,
+          "finalDone": false,
+          "shell": {
+            "x": 15,
+            "y": 152.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 375,
+            "bottom": 691.6
+          },
+          "continueBtn": {
+            "x": 69.6,
+            "y": 409.1,
+            "w": 250.7,
+            "h": 34,
+            "right": 320.4,
+            "bottom": 443.1
+          },
+          "replayBtn": {
+            "x": 69.6,
+            "y": 449.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 192,
+            "bottom": 483.1
+          },
+          "leaveBtn": {
+            "x": 198,
+            "y": 449.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 320.4,
+            "bottom": 483.1
+          },
+          "hud": "天晶碎片 3/3",
+          "lit": "1",
+          "lamps": "1",
+          "focusContinue": true,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "act2_390": {
+          "act": "2",
+          "firstDone": false,
+          "finalDone": false,
+          "shell": {
+            "x": 15,
+            "y": 152.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 375,
+            "bottom": 691.6
+          },
+          "continueBtn": null,
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "灯油 0/3",
+          "lit": "0",
+          "lamps": "1",
+          "focusContinue": false,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+        },
+        "final390": {
+          "act": "2",
+          "firstDone": false,
+          "finalDone": true,
+          "shell": {
+            "x": 15,
+            "y": 152.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 375,
+            "bottom": 691.6
+          },
+          "continueBtn": null,
+          "replayBtn": {
+            "x": 69.6,
+            "y": 429.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 192,
+            "bottom": 463.1
+          },
+          "leaveBtn": {
+            "x": 198,
+            "y": 429.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 320.4,
+            "bottom": 463.1
+          },
+          "hud": "灯油 3/3",
+          "lit": "1",
+          "lamps": "2",
+          "focusContinue": false,
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+        },
+        "final320": {
+          "act": "2",
+          "firstDone": false,
+          "finalDone": true,
+          "shell": {
+            "x": 12,
+            "y": 39.3,
+            "w": 296,
+            "h": 489.4,
+            "right": 308,
+            "bottom": 528.7
+          },
+          "continueBtn": null,
+          "replayBtn": {
+            "x": 33,
+            "y": 291.1,
+            "w": 124,
+            "h": 34,
+            "right": 157,
+            "bottom": 325.1
+          },
+          "leaveBtn": {
+            "x": 163,
+            "y": 291.1,
+            "w": 124,
+            "h": 34,
+            "right": 287,
+            "bottom": 325.1
+          },
+          "hud": "灯油 3/3",
+          "lit": "1",
+          "lamps": "2",
+          "focusContinue": false,
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+        },
+        "first320": {
+          "act": "1",
+          "firstDone": true,
+          "finalDone": false,
+          "shell": {
+            "x": 12,
+            "y": 39.3,
+            "w": 296,
+            "h": 489.4,
+            "right": 308,
+            "bottom": 528.7
+          },
+          "continueBtn": {
+            "x": 33,
+            "y": 271.1,
+            "w": 254,
+            "h": 34,
+            "right": 287,
+            "bottom": 305.1
+          },
+          "replayBtn": {
+            "x": 33,
+            "y": 311.1,
+            "w": 124,
+            "h": 34,
+            "right": 157,
+            "bottom": 345.1
+          },
+          "leaveBtn": {
+            "x": 163,
+            "y": 311.1,
+            "w": 124,
+            "h": 34,
+            "right": 287,
+            "bottom": 345.1
+          },
+          "hud": "天晶碎片 3/3",
+          "lit": "1",
+          "lamps": "1",
+          "focusContinue": true,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "act2_768": {
+          "act": "2",
+          "firstDone": false,
+          "finalDone": false,
+          "shell": {
+            "x": 204,
+            "y": 242.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 564,
+            "bottom": 781.6
+          },
+          "continueBtn": null,
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "灯油 0/3",
+          "lit": "0",
+          "lamps": "1",
+          "focusContinue": false,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+        },
+        "errors": []
+      },
+      "file": {
+        "boot": {
+          "title": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+          "setup": true
+        },
+        "first": {
+          "firstDone": true,
+          "continueText": "续第二盏",
+          "focusContinue": true,
+          "overflowX": false
+        },
+        "act2": {
+          "act": "2",
+          "hud": "灯油 0/3",
+          "lamps": "1",
+          "overflowX": false
+        },
+        "final": {
+          "finalDone": true,
+          "lamps": "2",
+          "lit": "1",
+          "focusReplay": true,
+          "overflowX": false
+        },
+        "errors": []
+      },
+      "perf": {
+        "frames": 120,
+        "avgMs": 16.48,
+        "p95Ms": 16.8,
+        "maxMs": 16.8,
+        "longTasks": 0,
+        "domNodes": 351,
+        "heapMB": 23.4
+      }
+    },
+    "snow": {
+      "prod": {
+        "setup": true,
+        "entry390": {
+          "text": "雪灯夜约 3 分钟 · 独立短梦雪压荒驿，扫雪人守着一盏冷灯。",
+          "w": 324,
+          "h": 46
+        },
+        "initial390": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": false,
+          "shell": {
+            "x": 15,
+            "y": 152.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 375,
+            "bottom": 691.6
+          },
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "火炭 0/2",
+          "lit": "0",
+          "lamps": "0",
+          "lampTotal": "1",
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "final390": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": true,
+          "finalKind": "snow",
+          "shell": {
+            "x": 15,
+            "y": 152.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 375,
+            "bottom": 691.6
+          },
+          "replayBtn": {
+            "x": 69.6,
+            "y": 429.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 192,
+            "bottom": 463.1
+          },
+          "leaveBtn": {
+            "x": 198,
+            "y": 429.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 320.4,
+            "bottom": 463.1
+          },
+          "hud": "火炭 2/2",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "final320": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": true,
+          "finalKind": "snow",
+          "shell": {
+            "x": 12,
+            "y": 39.3,
+            "w": 296,
+            "h": 489.4,
+            "right": 308,
+            "bottom": 528.7
+          },
+          "replayBtn": {
+            "x": 33,
+            "y": 291.1,
+            "w": 124,
+            "h": 34,
+            "right": 157,
+            "bottom": 325.1
+          },
+          "leaveBtn": {
+            "x": 163,
+            "y": 291.1,
+            "w": 124,
+            "h": 34,
+            "right": 287,
+            "bottom": 325.1
+          },
+          "hud": "火炭 2/2",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "initial320": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": false,
+          "shell": {
+            "x": 12,
+            "y": 39.3,
+            "w": 296,
+            "h": 489.4,
+            "right": 308,
+            "bottom": 528.7
+          },
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "火炭 0/2",
+          "lit": "0",
+          "lamps": "0",
+          "lampTotal": "1",
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "initial768": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": false,
+          "shell": {
+            "x": 204,
+            "y": 242.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 564,
+            "bottom": 781.6
+          },
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "火炭 0/2",
+          "lit": "0",
+          "lamps": "0",
+          "lampTotal": "1",
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "errors": []
+      },
+      "file": {
+        "boot": {
+          "title": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+          "setup": true
+        },
+        "initial": {
+          "act": "3",
+          "scene": "snow",
+          "hud": "火炭 0/2",
+          "lamps": "0",
+          "overflowX": false
+        },
+        "final": {
+          "finalDone": true,
+          "finalKind": "snow",
+          "lamps": "1",
+          "lampTotal": "1",
+          "lit": "1",
+          "focusReplay": true,
+          "overflowX": false
+        },
+        "errors": []
+      },
+      "perf": {
+        "frames": 120,
+        "avgMs": 16.52,
+        "p95Ms": 16.8,
+        "maxMs": 16.8,
+        "longTasks": 0,
+        "maxLongTask": 0,
+        "domNodes": 357,
+        "heapMB": 24.8,
+        "act": "3",
+        "hud": "火炭 0/2",
+        "finalDone": true
+      }
+    },
+    "snowPlus": {
+      "prod": {
+        "setup": true,
+        "initial430": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": false,
+          "finalText": "",
+          "shell": {
+            "x": 35,
+            "y": 196.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 395,
+            "bottom": 735.6
+          },
+          "snowPlusBtn": null,
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "火炭 0/2",
+          "lit": "0",
+          "lamps": "0",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "snowFinal430": {
+          "act": "3",
+          "scene": "snow",
+          "finalDone": true,
+          "finalKind": "snow",
+          "finalText": "雪灯已亮雪还在下，灯下已经站得住人。风雪加大再入梦离开",
+          "shell": {
+            "x": 35,
+            "y": 196.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 395,
+            "bottom": 735.6
+          },
+          "snowPlusBtn": {
+            "x": 90,
+            "y": 453.1,
+            "w": 250,
+            "h": 34,
+            "right": 340,
+            "bottom": 487.1
+          },
+          "replayBtn": {
+            "x": 90,
+            "y": 493.1,
+            "w": 122,
+            "h": 34,
+            "right": 212,
+            "bottom": 527.1
+          },
+          "leaveBtn": {
+            "x": 218,
+            "y": 493.1,
+            "w": 122,
+            "h": 34,
+            "right": 340,
+            "bottom": 527.1
+          },
+          "hud": "火炭 2/2",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusSnowPlus": true,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "qk1R3nrsdiDOR0CnN2gniAA="
+        },
+        "plusInitial430": {
+          "act": "4",
+          "scene": "snow-plus",
+          "finalDone": false,
+          "finalText": "",
+          "shell": {
+            "x": 35,
+            "y": 196.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 395,
+            "bottom": 735.6
+          },
+          "snowPlusBtn": null,
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "火炭 0/3",
+          "lit": "0",
+          "lamps": "0",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "plusFinal430": {
+          "act": "4",
+          "scene": "snow-plus",
+          "finalDone": true,
+          "finalKind": "snow-plus",
+          "finalText": "风雪灯已亮风还没停，灯下那圈地已经干了。再入梦离开",
+          "shell": {
+            "x": 35,
+            "y": 196.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 395,
+            "bottom": 735.6
+          },
+          "snowPlusBtn": null,
+          "replayBtn": {
+            "x": 90,
+            "y": 472.1,
+            "w": 122,
+            "h": 34,
+            "right": 212,
+            "bottom": 506.1
+          },
+          "leaveBtn": {
+            "x": 218,
+            "y": 472.1,
+            "w": 122,
+            "h": 34,
+            "right": 340,
+            "bottom": 506.1
+          },
+          "hud": "火炭 3/3",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "plusFinal390": {
+          "act": "4",
+          "scene": "snow-plus",
+          "finalDone": true,
+          "finalKind": "snow-plus",
+          "finalText": "风雪灯已亮风还没停，灯下那圈地已经干了。再入梦离开",
+          "shell": {
+            "x": 15,
+            "y": 152.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 375,
+            "bottom": 691.6
+          },
+          "snowPlusBtn": null,
+          "replayBtn": {
+            "x": 69.6,
+            "y": 428.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 192,
+            "bottom": 462.1
+          },
+          "leaveBtn": {
+            "x": 198,
+            "y": 428.1,
+            "w": 122.4,
+            "h": 34,
+            "right": 320.4,
+            "bottom": 462.1
+          },
+          "hud": "火炭 3/3",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "plusFinal320": {
+          "act": "4",
+          "scene": "snow-plus",
+          "finalDone": true,
+          "finalKind": "snow-plus",
+          "finalText": "风雪灯已亮风还没停，灯下那圈地已经干了。再入梦离开",
+          "shell": {
+            "x": 12,
+            "y": 39.3,
+            "w": 296,
+            "h": 489.4,
+            "right": 308,
+            "bottom": 528.7
+          },
+          "snowPlusBtn": null,
+          "replayBtn": {
+            "x": 33,
+            "y": 290.1,
+            "w": 124,
+            "h": 34,
+            "right": 157,
+            "bottom": 324.1
+          },
+          "leaveBtn": {
+            "x": 163,
+            "y": 290.1,
+            "w": 124,
+            "h": 34,
+            "right": 287,
+            "bottom": 324.1
+          },
+          "hud": "火炭 3/3",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "plusFinal768": {
+          "act": "4",
+          "scene": "snow-plus",
+          "finalDone": true,
+          "finalKind": "snow-plus",
+          "finalText": "风雪灯已亮风还没停，灯下那圈地已经干了。再入梦离开",
+          "shell": {
+            "x": 204,
+            "y": 242.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 564,
+            "bottom": 781.6
+          },
+          "snowPlusBtn": null,
+          "replayBtn": {
+            "x": 259,
+            "y": 518.1,
+            "w": 122,
+            "h": 34,
+            "right": 381,
+            "bottom": 552.1
+          },
+          "leaveBtn": {
+            "x": 387,
+            "y": 518.1,
+            "w": 122,
+            "h": 34,
+            "right": 509,
+            "bottom": 552.1
+          },
+          "hud": "火炭 3/3",
+          "lit": "1",
+          "lamps": "1",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": true,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "plusReplay430": {
+          "act": "4",
+          "scene": "snow-plus",
+          "finalDone": false,
+          "finalText": "",
+          "shell": {
+            "x": 35,
+            "y": 196.4,
+            "w": 360,
+            "h": 539.1,
+            "right": 395,
+            "bottom": 735.6
+          },
+          "snowPlusBtn": null,
+          "replayBtn": null,
+          "leaveBtn": null,
+          "hud": "火炭 0/3",
+          "lit": "0",
+          "lamps": "0",
+          "lampTotal": "1",
+          "focusSnowPlus": false,
+          "focusReplay": false,
+          "overflowX": false,
+          "bodyLocked": true,
+          "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+        },
+        "errors": []
+      },
+      "file": {
+        "boot": {
+          "title": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+          "setup": true
+        },
+        "snowFinal": {
+          "act": "3",
+          "scene": "snow",
+          "hud": "火炭 2/2",
+          "lamps": "1",
+          "lampTotal": "1",
+          "lit": "1",
+          "finalDone": true,
+          "finalKind": "snow",
+          "focusSnowPlus": true,
+          "focusReplay": false,
+          "overflowX": false
+        },
+        "initial": {
+          "act": "4",
+          "scene": "snow-plus",
+          "hud": "火炭 0/3",
+          "lamps": "0",
+          "lampTotal": "1",
+          "lit": "0",
+          "finalDone": false,
+          "focusSnowPlus": false,
+          "focusReplay": false,
+          "overflowX": false
+        },
+        "final": {
+          "act": "4",
+          "scene": "snow-plus",
+          "hud": "火炭 3/3",
+          "lamps": "1",
+          "lampTotal": "1",
+          "lit": "1",
+          "finalDone": true,
+          "finalKind": "snow-plus",
+          "focusSnowPlus": false,
+          "focusReplay": true,
+          "overflowX": false
+        },
+        "replay": {
+          "act": "4",
+          "scene": "snow-plus",
+          "hud": "火炭 0/3",
+          "lamps": "0",
+          "lampTotal": "1",
+          "lit": "0",
+          "finalDone": false,
+          "focusSnowPlus": false,
+          "focusReplay": false,
+          "overflowX": false
+        },
+        "errors": []
+      },
+      "perf": {
+        "frames": 120,
+        "avgMs": 16.58,
+        "p95Ms": 16.7,
+        "maxMs": 16.8,
+        "longTasks": 0,
+        "maxLongTask": 0,
+        "domNodes": 359,
+        "heapMB": 24.8,
+        "act": "4",
+        "scene": "snow-plus",
+        "hud": "火炭 0/3"
+      }
+    }
+  }
+}

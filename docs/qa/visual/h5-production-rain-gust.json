@@ -1,0 +1,47 @@
+{
+  "intro": {
+    "pos": "4,1",
+    "count": "0",
+    "wet": null,
+    "message": "雨打在檐上，守灯人手里的灯芯湿了半截。",
+    "gustOn": "0",
+    "gustCount": "0",
+    "gustClass": false,
+    "rainOpacity": "0.55",
+    "rainDur": "0.9s"
+  },
+  "wet": {
+    "pos": "3,4",
+    "count": "1",
+    "wet": "· 湿 1",
+    "message": "一脚踩进积水，怀里的灯油被打湿了一盏。",
+    "gustOn": "0",
+    "gustCount": "0",
+    "gustClass": false,
+    "rainOpacity": "0.55",
+    "rainDur": "0.9s"
+  },
+  "gust": {
+    "pos": "5,4",
+    "count": "1",
+    "wet": "· 湿 1",
+    "message": "雨又紧了一阵，檐下那圈干地缩了缩。",
+    "gustOn": "1",
+    "gustCount": "1",
+    "gustClass": true,
+    "rainOpacity": "0.9",
+    "rainDur": "0.42s"
+  },
+  "settled": {
+    "pos": "5,4",
+    "count": "1",
+    "wet": "· 湿 1",
+    "message": "雨又紧了一阵，檐下那圈干地缩了缩。",
+    "gustOn": "0",
+    "gustCount": "1",
+    "gustClass": false,
+    "rainOpacity": "0.55",
+    "rainDur": "0.9s"
+  },
+  "errors": []
+}

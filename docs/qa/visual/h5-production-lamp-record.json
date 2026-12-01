@@ -1,0 +1,534 @@
+{
+  "setup": true,
+  "setup2": true,
+  "entry0": {
+    "text": "灯录 · 已亮 0/3只记梦，不取物",
+    "seen": "0"
+  },
+  "empty430": {
+    "open": true,
+    "litCount": "0",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "0",
+        "text": "荒驿灯 · 渡口灯未入梦荒驿灯火 · 双灯驿道尽头还有一盏渡口灯，谁在守？"
+      },
+      {
+        "id": "snow",
+        "lit": "0",
+        "text": "雪灯未入梦雪灯夜雪压住驿道，灯膛里只剩一撮冷灰。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "0",
+        "text": "风雪灯未入梦雪灯夜 · 风起风把雪压成斜线，灯护在扫雪人怀里。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 0/3只记梦，不取物",
+    "entrySeen": "0",
+    "shell": {
+      "x": 35,
+      "y": 308.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 395,
+      "bottom": 623.2
+    },
+    "firstCard": {
+      "x": 48,
+      "y": 365.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 433.4
+    },
+    "lastCard": {
+      "x": 48,
+      "y": 513.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 581.7
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 321.8,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 353.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": null
+  },
+  "double430": {
+    "open": true,
+    "litCount": "1",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "0",
+        "text": "雪灯未入梦雪灯夜雪压住驿道，灯膛里只剩一撮冷灰。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "0",
+        "text": "风雪灯未入梦雪灯夜 · 风起风把雪压成斜线，灯护在扫雪人怀里。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 1/3只记梦，不取物",
+    "entrySeen": "1",
+    "shell": {
+      "x": 35,
+      "y": 308.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 395,
+      "bottom": 623.2
+    },
+    "firstCard": {
+      "x": 48,
+      "y": 365.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 433.4
+    },
+    "lastCard": {
+      "x": 48,
+      "y": 513.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 581.7
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 321.8,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 353.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": null
+  },
+  "snow430": {
+    "open": true,
+    "litCount": "2",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "1",
+        "text": "雪灯已点亮雪灯夜雪落在灯上，化成一小片水。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "0",
+        "text": "风雪灯未入梦雪灯夜 · 风起风把雪压成斜线，灯护在扫雪人怀里。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 2/3只记梦，不取物",
+    "entrySeen": "2",
+    "shell": {
+      "x": 35,
+      "y": 308.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 395,
+      "bottom": 623.2
+    },
+    "firstCard": {
+      "x": 48,
+      "y": 365.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 433.4
+    },
+    "lastCard": {
+      "x": 48,
+      "y": 513.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 581.7
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 321.8,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 353.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": [
+      "double"
+    ]
+  },
+  "full430": {
+    "open": true,
+    "litCount": "3",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "1",
+        "text": "雪灯已点亮雪灯夜雪落在灯上，化成一小片水。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "1",
+        "text": "风雪灯已点亮雪灯夜 · 风起风还没停，灯下那圈地已经干了。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 3/3只记梦，不取物",
+    "entrySeen": "3",
+    "shell": {
+      "x": 35,
+      "y": 308.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 395,
+      "bottom": 623.2
+    },
+    "firstCard": {
+      "x": 48,
+      "y": 365.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 433.4
+    },
+    "lastCard": {
+      "x": 48,
+      "y": 513.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 581.7
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 321.8,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 353.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": [
+      "double",
+      "snow",
+      "snow-plus"
+    ]
+  },
+  "full390": {
+    "open": true,
+    "litCount": "3",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "1",
+        "text": "雪灯已点亮雪灯夜雪落在灯上，化成一小片水。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "1",
+        "text": "风雪灯已点亮雪灯夜 · 风起风还没停，灯下那圈地已经干了。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 3/3只记梦，不取物",
+    "entrySeen": "3",
+    "shell": {
+      "x": 15,
+      "y": 264.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 375,
+      "bottom": 579.2
+    },
+    "firstCard": {
+      "x": 28,
+      "y": 321.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 362,
+      "bottom": 389.4
+    },
+    "lastCard": {
+      "x": 28,
+      "y": 469.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 362,
+      "bottom": 537.7
+    },
+    "closeBtn": {
+      "x": 322,
+      "y": 277.8,
+      "w": 40,
+      "h": 32,
+      "right": 362,
+      "bottom": 309.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": [
+      "double",
+      "snow",
+      "snow-plus"
+    ]
+  },
+  "full320": {
+    "open": true,
+    "litCount": "3",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "1",
+        "text": "雪灯已点亮雪灯夜雪落在灯上，化成一小片水。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "1",
+        "text": "风雪灯已点亮雪灯夜 · 风起风还没停，灯下那圈地已经干了。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 3/3只记梦，不取物",
+    "entrySeen": "3",
+    "shell": {
+      "x": 12,
+      "y": 126.8,
+      "w": 296,
+      "h": 314.4,
+      "right": 308,
+      "bottom": 441.2
+    },
+    "firstCard": {
+      "x": 25,
+      "y": 183.3,
+      "w": 270,
+      "h": 68.1,
+      "right": 295,
+      "bottom": 251.4
+    },
+    "lastCard": {
+      "x": 25,
+      "y": 331.6,
+      "w": 270,
+      "h": 68.1,
+      "right": 295,
+      "bottom": 399.7
+    },
+    "closeBtn": {
+      "x": 255,
+      "y": 139.8,
+      "w": 40,
+      "h": 32,
+      "right": 295,
+      "bottom": 171.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": [
+      "double",
+      "snow",
+      "snow-plus"
+    ]
+  },
+  "full768": {
+    "open": true,
+    "litCount": "3",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "1",
+        "text": "雪灯已点亮雪灯夜雪落在灯上，化成一小片水。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "1",
+        "text": "风雪灯已点亮雪灯夜 · 风起风还没停，灯下那圈地已经干了。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 3/3只记梦，不取物",
+    "entrySeen": "3",
+    "shell": {
+      "x": 204,
+      "y": 354.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 564,
+      "bottom": 669.2
+    },
+    "firstCard": {
+      "x": 217,
+      "y": 411.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 551,
+      "bottom": 479.4
+    },
+    "lastCard": {
+      "x": 217,
+      "y": 559.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 551,
+      "bottom": 627.7
+    },
+    "closeBtn": {
+      "x": 511,
+      "y": 367.8,
+      "w": 40,
+      "h": 32,
+      "right": 551,
+      "bottom": 399.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": [
+      "double",
+      "snow",
+      "snow-plus"
+    ]
+  },
+  "closed": {
+    "open": false,
+    "rows": [],
+    "entryText": "灯录 · 已亮 3/3只记梦，不取物",
+    "entrySeen": "3",
+    "shell": null,
+    "firstCard": null,
+    "lastCard": null,
+    "closeBtn": null,
+    "focusClose": false,
+    "focusEntry": true,
+    "overflowX": false,
+    "bodyLocked": false,
+    "stored": [
+      "double",
+      "snow",
+      "snow-plus"
+    ]
+  },
+  "afterReloadEntry": {
+    "text": "灯录 · 已亮 3/3只记梦，不取物",
+    "seen": "3"
+  },
+  "reloaded": {
+    "open": true,
+    "litCount": "3",
+    "rows": [
+      {
+        "id": "double",
+        "lit": "1",
+        "text": "荒驿灯 · 渡口灯已点亮荒驿灯火 · 双灯两盏灯隔着夜，彼此应了一声。"
+      },
+      {
+        "id": "snow",
+        "lit": "1",
+        "text": "雪灯已点亮雪灯夜雪落在灯上，化成一小片水。"
+      },
+      {
+        "id": "snow-plus",
+        "lit": "1",
+        "text": "风雪灯已点亮雪灯夜 · 风起风还没停，灯下那圈地已经干了。"
+      }
+    ],
+    "entryText": "灯录 · 已亮 3/3只记梦，不取物",
+    "entrySeen": "3",
+    "shell": {
+      "x": 35,
+      "y": 308.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 395,
+      "bottom": 623.2
+    },
+    "firstCard": {
+      "x": 48,
+      "y": 365.3,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 433.4
+    },
+    "lastCard": {
+      "x": 48,
+      "y": 513.6,
+      "w": 334,
+      "h": 68.1,
+      "right": 382,
+      "bottom": 581.7
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 321.8,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 353.8
+    },
+    "focusClose": true,
+    "focusEntry": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "stored": [
+      "double",
+      "snow",
+      "snow-plus"
+    ]
+  },
+  "errors": []
+}

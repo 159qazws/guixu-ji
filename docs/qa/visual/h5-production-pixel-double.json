@@ -1,0 +1,218 @@
+{
+  "setup": true,
+  "first390": {
+    "act": "1",
+    "firstDone": true,
+    "finalDone": false,
+    "shell": {
+      "x": 15,
+      "y": 152.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 375,
+      "bottom": 691.6
+    },
+    "continueBtn": {
+      "x": 69.6,
+      "y": 409.1,
+      "w": 250.7,
+      "h": 34,
+      "right": 320.4,
+      "bottom": 443.1
+    },
+    "replayBtn": {
+      "x": 69.6,
+      "y": 449.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 192,
+      "bottom": 483.1
+    },
+    "leaveBtn": {
+      "x": 198,
+      "y": 449.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 320.4,
+      "bottom": 483.1
+    },
+    "hud": "天晶碎片 3/3",
+    "lit": "1",
+    "lamps": "1",
+    "focusContinue": true,
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+  },
+  "act2_390": {
+    "act": "2",
+    "firstDone": false,
+    "finalDone": false,
+    "shell": {
+      "x": 15,
+      "y": 152.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 375,
+      "bottom": 691.6
+    },
+    "continueBtn": null,
+    "replayBtn": null,
+    "leaveBtn": null,
+    "hud": "灯油 0/3",
+    "lit": "0",
+    "lamps": "1",
+    "focusContinue": false,
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+  },
+  "final390": {
+    "act": "2",
+    "firstDone": false,
+    "finalDone": true,
+    "shell": {
+      "x": 15,
+      "y": 152.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 375,
+      "bottom": 691.6
+    },
+    "continueBtn": null,
+    "replayBtn": {
+      "x": 69.6,
+      "y": 429.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 192,
+      "bottom": 463.1
+    },
+    "leaveBtn": {
+      "x": 198,
+      "y": 429.1,
+      "w": 122.4,
+      "h": 34,
+      "right": 320.4,
+      "bottom": 463.1
+    },
+    "hud": "灯油 3/3",
+    "lit": "1",
+    "lamps": "2",
+    "focusContinue": false,
+    "focusReplay": true,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+  },
+  "final320": {
+    "act": "2",
+    "firstDone": false,
+    "finalDone": true,
+    "shell": {
+      "x": 12,
+      "y": 39.3,
+      "w": 296,
+      "h": 489.4,
+      "right": 308,
+      "bottom": 528.7
+    },
+    "continueBtn": null,
+    "replayBtn": {
+      "x": 33,
+      "y": 291.1,
+      "w": 124,
+      "h": 34,
+      "right": 157,
+      "bottom": 325.1
+    },
+    "leaveBtn": {
+      "x": 163,
+      "y": 291.1,
+      "w": 124,
+      "h": 34,
+      "right": 287,
+      "bottom": 325.1
+    },
+    "hud": "灯油 3/3",
+    "lit": "1",
+    "lamps": "2",
+    "focusContinue": false,
+    "focusReplay": true,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+  },
+  "first320": {
+    "act": "1",
+    "firstDone": true,
+    "finalDone": false,
+    "shell": {
+      "x": 12,
+      "y": 39.3,
+      "w": 296,
+      "h": 489.4,
+      "right": 308,
+      "bottom": 528.7
+    },
+    "continueBtn": {
+      "x": 33,
+      "y": 271.1,
+      "w": 254,
+      "h": 34,
+      "right": 287,
+      "bottom": 305.1
+    },
+    "replayBtn": {
+      "x": 33,
+      "y": 311.1,
+      "w": 124,
+      "h": 34,
+      "right": 157,
+      "bottom": 345.1
+    },
+    "leaveBtn": {
+      "x": 163,
+      "y": 311.1,
+      "w": 124,
+      "h": 34,
+      "right": 287,
+      "bottom": 345.1
+    },
+    "hud": "天晶碎片 3/3",
+    "lit": "1",
+    "lamps": "1",
+    "focusContinue": true,
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "Yk3XsOZO3EGyq3v8UxvMxZNmaODn32JDSiPkV3jChXAyWooqS8OoRw1Yl0cFONaOix2BPijSnIYT0AAAA="
+  },
+  "act2_768": {
+    "act": "2",
+    "firstDone": false,
+    "finalDone": false,
+    "shell": {
+      "x": 204,
+      "y": 242.4,
+      "w": 360,
+      "h": 539.1,
+      "right": 564,
+      "bottom": 781.6
+    },
+    "continueBtn": null,
+    "replayBtn": null,
+    "leaveBtn": null,
+    "hud": "灯油 0/3",
+    "lit": "0",
+    "lamps": "1",
+    "focusContinue": false,
+    "focusReplay": false,
+    "overflowX": false,
+    "bodyLocked": true,
+    "npcSrc": "kXtALJbfAd6UMv9AYMRBtuRPcFV8I1iUwEGv4Dpbd4SGCnUQafWzLIZa8ZhTfv9JT9nPkzrDjh2jQghnl+viG4Tjs3tTLXfaU3vHt+b1Np2zoF2gpRc+X4Z2JO59eWhNLQ4JTExdVA0MUEaEaURkaCkVyTXAg0s0cAA="
+  },
+  "errors": []
+}

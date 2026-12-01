@@ -1,0 +1,13 @@
+{
+  "frames": 120,
+  "avgMs": 16.52,
+  "p95Ms": 16.8,
+  "maxMs": 16.8,
+  "longTasks": 0,
+  "maxLongTask": 0,
+  "domNodes": 357,
+  "heapMB": 24.8,
+  "act": "3",
+  "hud": "火炭 0/2",
+  "finalDone": true
+}

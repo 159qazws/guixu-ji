@@ -1,0 +1,56 @@
+{
+  "frames": 120,
+  "avgMs": 16.57,
+  "p95Ms": 16.8,
+  "maxMs": 16.8,
+  "longTasks": 0,
+  "domNodes": 345,
+  "heapMB": 23.4,
+  "pixelQuest": {
+    "frames": 120,
+    "avgMs": 16.57,
+    "p95Ms": 16.8,
+    "maxMs": 16.8,
+    "longTasks": 0,
+    "domNodes": 345,
+    "heapMB": 23.4
+  },
+  "pixelQuestDouble": {
+    "frames": 120,
+    "avgMs": 16.48,
+    "p95Ms": 16.8,
+    "maxMs": 16.8,
+    "longTasks": 0,
+    "maxLongTask": 0,
+    "domNodes": 351,
+    "heapMB": 23.4,
+    "act": "2",
+    "hud": "灯油 0/3"
+  },
+  "pixelQuestSnow": {
+    "frames": 120,
+    "avgMs": 16.52,
+    "p95Ms": 16.8,
+    "maxMs": 16.8,
+    "longTasks": 0,
+    "maxLongTask": 0,
+    "domNodes": 357,
+    "heapMB": 24.8,
+    "act": "3",
+    "hud": "火炭 0/2",
+    "finalDone": true
+  },
+  "pixelQuestSnowPlus": {
+    "frames": 120,
+    "avgMs": 16.58,
+    "p95Ms": 16.7,
+    "maxMs": 16.8,
+    "longTasks": 0,
+    "maxLongTask": 0,
+    "domNodes": 359,
+    "heapMB": 24.8,
+    "act": "4",
+    "scene": "snow-plus",
+    "hud": "火炭 0/3"
+  }
+}

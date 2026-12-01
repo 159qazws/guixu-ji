@@ -1,0 +1,11 @@
+{
+  "frames": 120,
+  "avgMs": 16.54,
+  "p95Ms": 16.8,
+  "maxMs": 16.8,
+  "longTasks": 0,
+  "maxLongTask": 0,
+  "domNodes": 265,
+  "heapMB": 24.8,
+  "litCount": "0"
+}

@@ -1,0 +1,50 @@
+{
+  "before": {
+    "sectionText": "荒驿灯火 / PIXEL 纯口味 · 无奖励 荒驿问土后的「夜宿荒驿」入口 已开启 关闭只隐藏荒驿里的像素小样入口,土贡照常可问、主线与奖励完全不受影响。 小样本身不发灵石/土贡/道韵/修为,也不写玩法进度;重开一次即从头开始。",
+    "buttonText": "已开启",
+    "pressed": "true",
+    "section": {
+      "x": 12,
+      "y": 350.5,
+      "w": 366,
+      "h": 168.7,
+      "bottom": 519.2
+    },
+    "overflowX": false
+  },
+  "off": {
+    "buttonText": "已关闭",
+    "pressed": "false",
+    "store": false
+  },
+  "persisted": {
+    "stored": false,
+    "key": "{\"battleSpeed\":1,\"autoRecycleRank\":0,\"reduceFx\":false,\"sfxOn\":false,\"sfxVol\":1,\"bgmOn\":false,\"bgmVol\":1,\"autoSave\":true,\"autoSaveSec\":15,\"autoConfirmEvent\":false,\"pixelQuestOn\":false,\"fogOn\":true,\"fogOpacity\":1,\"fogRefreshMs\":160,\"combatPolicy\":null}"
+  },
+  "entryOff": {
+    "entry": false,
+    "overflowX": false
+  },
+  "on": {
+    "buttonText": "已开启",
+    "pressed": "true",
+    "store": true
+  },
+  "entryOn": {
+    "entry": true,
+    "text": "夜宿荒驿\n3–5 分钟 · 无奖励\n灯下有一场旧梦；只是看看，不取一物。",
+    "overflowX": false
+  },
+  "small": {
+    "section": {
+      "x": 10,
+      "y": 213.8,
+      "w": 300,
+      "h": 165.4,
+      "bottom": 379.2
+    },
+    "buttonText": "已开启",
+    "overflowX": false
+  },
+  "errors": []
+}

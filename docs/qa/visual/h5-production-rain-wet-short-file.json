@@ -1,0 +1,34 @@
+{
+  "short": {
+    "wet": "· 湿 1",
+    "count": "1",
+    "msg": "一脚踩进积水，怀里的灯油被打湿了一盏。",
+    "shellFits": true,
+    "shellScrolls": false,
+    "overflowX": false,
+    "overflowY": false,
+    "puddles": 2
+  },
+  "fileWet": {
+    "wet": "· 湿 1",
+    "count": "1",
+    "msg": "一脚踩进积水，怀里的灯油被打湿了一盏。",
+    "shellFits": true,
+    "shellScrolls": false,
+    "overflowX": false,
+    "overflowY": false,
+    "puddles": 2
+  },
+  "fileDried": {
+    "wet": null,
+    "count": "1",
+    "msg": "在干处烘了烘，灯油又稳住了。",
+    "shellFits": true,
+    "shellScrolls": false,
+    "overflowX": false,
+    "overflowY": false,
+    "puddles": 2
+  },
+  "errors": [],
+  "fileErrors": []
+}

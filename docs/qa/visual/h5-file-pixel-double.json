@@ -1,0 +1,26 @@
+{
+  "boot": {
+    "title": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+    "setup": true
+  },
+  "first": {
+    "firstDone": true,
+    "continueText": "续第二盏",
+    "focusContinue": true,
+    "overflowX": false
+  },
+  "act2": {
+    "act": "2",
+    "hud": "灯油 0/3",
+    "lamps": "1",
+    "overflowX": false
+  },
+  "final": {
+    "finalDone": true,
+    "lamps": "2",
+    "lit": "1",
+    "focusReplay": true,
+    "overflowX": false
+  },
+  "errors": []
+}

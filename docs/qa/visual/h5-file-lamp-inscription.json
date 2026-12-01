@@ -1,0 +1,60 @@
+{
+  "boot": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+  "setup": true,
+  "full": {
+    "open": true,
+    "litCount": "3",
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "shell": {
+      "x": 12,
+      "y": 164.9,
+      "w": 336,
+      "h": 410.1,
+      "right": 348,
+      "bottom": 575.1
+    },
+    "inscriptionBox": {
+      "x": 25,
+      "y": 445.8,
+      "w": 310,
+      "h": 87.8,
+      "right": 335,
+      "bottom": 533.6
+    },
+    "footer": {
+      "x": 25,
+      "y": 541.6,
+      "w": 310,
+      "h": 20.5,
+      "right": 335,
+      "bottom": 562.1
+    },
+    "closeBtn": {
+      "x": 295,
+      "y": 177.9,
+      "w": 40,
+      "h": 32,
+      "right": 335,
+      "bottom": 209.9
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "closed": {
+    "open": false,
+    "inscription": false,
+    "inscriptionText": null,
+    "shell": null,
+    "inscriptionBox": null,
+    "footer": null,
+    "closeBtn": null,
+    "focusClose": false,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": false
+  },
+  "errors": []
+}

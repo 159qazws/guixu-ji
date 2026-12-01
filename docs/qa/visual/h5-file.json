@@ -1,0 +1,34 @@
+{
+  "file": {
+    "title": "归墟纪 · 一念归墟 一念开天",
+    "text": "归墟纪\n\n一念归墟 · 一念开天 —— 文字修仙放置\n\n踏入仙途\n归墟纪\n\n诸水皆归 · 一念开天\n\n点击任意处进入",
+    "overflowX": false,
+    "imgs": "0/0"
+  },
+  "seeded": {
+    "crystal": 1
+  },
+  "before": {
+    "panel": "签名\n未签\n天晶 1\n落签(晶 1)\n一经落签,永久绑定此器,不可改不可删\n器铭「东头土贡之晶」· 不另扣料",
+    "checkbox": true,
+    "crystal": 1,
+    "mark": 0,
+    "overflowX": false
+  },
+  "after": {
+    "sign": {
+      "text": "归墟",
+      "level": 1,
+      "inscription": {
+        "regionId": "r_dongtou",
+        "materialId": "m_hunyuan_crystal"
+      }
+    },
+    "crystal": 0,
+    "inscription": "器铭 · 曾受东头土贡之晶",
+    "region": "r_dongtou",
+    "mark": 1,
+    "overflowX": false
+  },
+  "errors": []
+}

@@ -1,0 +1,19 @@
+{
+  "fileIntro": {
+    "amb": "1",
+    "gustOn": "0",
+    "gustCount": "0",
+    "wet": null,
+    "message": "雨打在檐上，守灯人手里的灯芯湿了半截。",
+    "audioCtx": true
+  },
+  "fileGust": {
+    "amb": "1",
+    "gustOn": "1",
+    "gustCount": "1",
+    "wet": "· 湿 1",
+    "message": "雨又紧了一阵，檐下那圈干地缩了缩。",
+    "audioCtx": true
+  },
+  "errors": []
+}

@@ -1,0 +1,99 @@
+{
+  "intro": {
+    "pos": "4,1",
+    "count": "0",
+    "wet": null,
+    "message": "雨打在檐上，守灯人手里的灯芯湿了半截。",
+    "actionLabel": "对话守灯人守着雨灯。",
+    "actionDisabled": false,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "picked": {
+    "pos": "2,2",
+    "count": "1",
+    "wet": null,
+    "message": "拾起一盏灯油，油面没晃。",
+    "actionLabel": "继续走绕开积水，把三盏干灯油取回来。",
+    "actionDisabled": true,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "wet": {
+    "pos": "3,4",
+    "count": "1",
+    "wet": "· 湿 1",
+    "message": "一脚踩进积水，怀里的灯油被打湿了一盏。",
+    "actionLabel": "继续走绕开积水，把三盏干灯油取回来。",
+    "actionDisabled": true,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "dried": {
+    "pos": "6,2",
+    "count": "1",
+    "wet": null,
+    "message": "在干处烘了烘，灯油又稳住了。",
+    "actionLabel": "拾取灶边的灯油。",
+    "actionDisabled": false,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "stove": {
+    "pos": "6,2",
+    "count": "2",
+    "wet": null,
+    "message": "拾起一盏灯油，油面没晃。",
+    "actionLabel": "继续走绕开积水，把三盏干灯油取回来。",
+    "actionDisabled": true,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "ready": {
+    "pos": "4,5",
+    "count": "3",
+    "wet": null,
+    "message": "雨灯的灯芯已经擦干，只等着油。",
+    "actionLabel": "点灯雨灯的灯芯已经擦干，只等着油。",
+    "actionDisabled": false,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "done": {
+    "pos": "4,5",
+    "count": "3",
+    "wet": null,
+    "message": "雨灯亮了。雨还在下，灯罩下没有溅到一滴。",
+    "actionLabel": "雨灯已亮雨还在下，檐下这一小块是干的。",
+    "actionDisabled": true,
+    "finalKind": "rain",
+    "rainOpacity": "0.3",
+    "glow": true,
+    "puddles": 2
+  },
+  "blocked": {
+    "pos": "4,5",
+    "count": "1",
+    "wet": "· 湿 1",
+    "message": "雨灯的灯芯已经擦干，只等着油。",
+    "actionLabel": "点灯还差 3 盏干灯油（有 1 盏被雨打湿，去檐下或灶边烘一烘）",
+    "actionDisabled": true,
+    "finalKind": null,
+    "rainOpacity": "0.55",
+    "glow": false,
+    "puddles": 2
+  },
+  "errors": []
+}

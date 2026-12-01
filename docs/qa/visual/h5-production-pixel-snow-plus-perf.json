@@ -1,0 +1,13 @@
+{
+  "frames": 120,
+  "avgMs": 16.58,
+  "p95Ms": 16.7,
+  "maxMs": 16.8,
+  "longTasks": 0,
+  "maxLongTask": 0,
+  "domNodes": 359,
+  "heapMB": 24.8,
+  "act": "4",
+  "scene": "snow-plus",
+  "hud": "火炭 0/3"
+}

@@ -1,0 +1,23 @@
+{
+  "boot": {
+    "title": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+    "setup": true
+  },
+  "initial": {
+    "act": "3",
+    "scene": "snow",
+    "hud": "火炭 0/2",
+    "lamps": "0",
+    "overflowX": false
+  },
+  "final": {
+    "finalDone": true,
+    "finalKind": "snow",
+    "lamps": "1",
+    "lampTotal": "1",
+    "lit": "1",
+    "focusReplay": true,
+    "overflowX": false
+  },
+  "errors": []
+}

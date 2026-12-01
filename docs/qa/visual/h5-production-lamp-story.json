@@ -1,0 +1,111 @@
+{
+  "initial": {
+    "openCards": [],
+    "storyId": null,
+    "storyText": null,
+    "storyLines": 0,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "rainOpen": {
+    "openCards": [
+      "rain"
+    ],
+    "storyId": "rain",
+    "storyText": "守灯人把湿灯芯在袖口上按干。檐水一滴一滴，他数到第三十下，雨就小了。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "switched": {
+    "openCards": [
+      "snow-plus"
+    ],
+    "storyId": "snow-plus",
+    "storyText": "风把雪吹进灯口，扫雪人用背挡了一下。他说风大不要紧，灯芯只要有一口气就亮。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "closed": {
+    "openCards": [],
+    "storyId": null,
+    "storyText": null,
+    "storyLines": 0,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "short568": {
+    "openCards": [
+      "rain"
+    ],
+    "storyId": "rain",
+    "storyText": "守灯人把湿灯芯在袖口上按干。檐水一滴一滴，他数到第三十下，雨就小了。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": true,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "short420": {
+    "openCards": [
+      "rain"
+    ],
+    "storyId": "rain",
+    "storyText": "守灯人把湿灯芯在袖口上按干。檐水一滴一滴，他数到第三十下，雨就小了。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": true,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "w390": {
+    "openCards": [
+      "double"
+    ],
+    "storyId": "double",
+    "storyText": "守渡人把旧船板翻过来，底下压着半盏油。他说这灯几十年没灭过，今夜算破例。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "w768": {
+    "openCards": [
+      "double"
+    ],
+    "storyId": "double",
+    "storyText": "守渡人把旧船板翻过来，底下压着半盏油。他说这灯几十年没灭过，今夜算破例。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "errors": []
+}

@@ -1,0 +1,218 @@
+{
+  "setup": true,
+  "two430": {
+    "open": true,
+    "litCount": "2",
+    "inscription": false,
+    "inscriptionText": null,
+    "shell": {
+      "x": 35,
+      "y": 308.8,
+      "w": 360,
+      "h": 314.4,
+      "right": 395,
+      "bottom": 623.2
+    },
+    "inscriptionBox": null,
+    "footer": {
+      "x": 48,
+      "y": 589.7,
+      "w": 334,
+      "h": 20.5,
+      "right": 382,
+      "bottom": 610.2
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 321.8,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 353.8
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "full430": {
+    "open": true,
+    "litCount": "3",
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "shell": {
+      "x": 35,
+      "y": 260.9,
+      "w": 360,
+      "h": 410.1,
+      "right": 395,
+      "bottom": 671.1
+    },
+    "inscriptionBox": {
+      "x": 48,
+      "y": 541.8,
+      "w": 334,
+      "h": 87.8,
+      "right": 382,
+      "bottom": 629.6
+    },
+    "footer": {
+      "x": 48,
+      "y": 637.6,
+      "w": 334,
+      "h": 20.5,
+      "right": 382,
+      "bottom": 658.1
+    },
+    "closeBtn": {
+      "x": 342,
+      "y": 273.9,
+      "w": 40,
+      "h": 32,
+      "right": 382,
+      "bottom": 305.9
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "full390": {
+    "open": true,
+    "litCount": "3",
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "shell": {
+      "x": 15,
+      "y": 216.9,
+      "w": 360,
+      "h": 410.1,
+      "right": 375,
+      "bottom": 627.1
+    },
+    "inscriptionBox": {
+      "x": 28,
+      "y": 497.8,
+      "w": 334,
+      "h": 87.8,
+      "right": 362,
+      "bottom": 585.6
+    },
+    "footer": {
+      "x": 28,
+      "y": 593.6,
+      "w": 334,
+      "h": 20.5,
+      "right": 362,
+      "bottom": 614.1
+    },
+    "closeBtn": {
+      "x": 322,
+      "y": 229.9,
+      "w": 40,
+      "h": 32,
+      "right": 362,
+      "bottom": 261.9
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "full320": {
+    "open": true,
+    "litCount": "3",
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "shell": {
+      "x": 12,
+      "y": 78.9,
+      "w": 296,
+      "h": 410.1,
+      "right": 308,
+      "bottom": 489.1
+    },
+    "inscriptionBox": {
+      "x": 25,
+      "y": 359.8,
+      "w": 270,
+      "h": 87.8,
+      "right": 295,
+      "bottom": 447.6
+    },
+    "footer": {
+      "x": 25,
+      "y": 455.6,
+      "w": 270,
+      "h": 20.5,
+      "right": 295,
+      "bottom": 476.1
+    },
+    "closeBtn": {
+      "x": 255,
+      "y": 91.9,
+      "w": 40,
+      "h": 32,
+      "right": 295,
+      "bottom": 123.9
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "full768": {
+    "open": true,
+    "litCount": "3",
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "shell": {
+      "x": 204,
+      "y": 306.9,
+      "w": 360,
+      "h": 410.1,
+      "right": 564,
+      "bottom": 717.1
+    },
+    "inscriptionBox": {
+      "x": 217,
+      "y": 587.8,
+      "w": 334,
+      "h": 87.8,
+      "right": 551,
+      "bottom": 675.6
+    },
+    "footer": {
+      "x": 217,
+      "y": 683.6,
+      "w": 334,
+      "h": 20.5,
+      "right": 551,
+      "bottom": 704.1
+    },
+    "closeBtn": {
+      "x": 511,
+      "y": 319.9,
+      "w": 40,
+      "h": 32,
+      "right": 551,
+      "bottom": 351.9
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "perf": {
+    "frames": 120,
+    "avgMs": 16.63,
+    "p95Ms": 16.8,
+    "maxMs": 16.8,
+    "longTasks": 0,
+    "maxLongTask": 0,
+    "domNodes": 273,
+    "heapMB": 24.8,
+    "inscription": true
+  },
+  "errors": []
+}

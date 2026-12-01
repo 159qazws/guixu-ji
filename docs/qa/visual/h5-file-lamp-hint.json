@@ -1,0 +1,13 @@
+{
+  "fileOne": {
+    "text": "已亮 1/4；还差「渡口灯」「风雪灯」「雨灯」。",
+    "seen": "1",
+    "hintH": 15,
+    "hintTop": 454,
+    "lampTop": 472,
+    "hintAboveRow": true,
+    "overflowX": false,
+    "entryVisible": true
+  },
+  "errors": []
+}

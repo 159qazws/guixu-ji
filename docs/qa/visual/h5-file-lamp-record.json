@@ -1,0 +1,46 @@
+{
+  "boot": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+  "setup": true,
+  "entry": {
+    "text": "灯录 · 已亮 0/3只记梦，不取物",
+    "seen": "0"
+  },
+  "open": {
+    "open": true,
+    "litCount": "0",
+    "rows": [
+      "double",
+      "snow",
+      "snow-plus"
+    ],
+    "shell": {
+      "x": 12,
+      "y": 212.8,
+      "w": 336,
+      "h": 314.4,
+      "right": 348,
+      "bottom": 527.2
+    },
+    "closeBtn": {
+      "x": 295,
+      "y": 225.8,
+      "w": 40,
+      "h": 32,
+      "right": 335,
+      "bottom": 257.8
+    },
+    "focusClose": true,
+    "overflowX": false,
+    "bodyLocked": true
+  },
+  "closed": {
+    "open": false,
+    "rows": [],
+    "shell": null,
+    "closeBtn": null,
+    "focusClose": false,
+    "overflowX": false,
+    "bodyLocked": false
+  },
+  "errors": []
+}

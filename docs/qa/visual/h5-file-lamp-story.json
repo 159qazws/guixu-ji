@@ -1,0 +1,29 @@
+{
+  "fileOpen": {
+    "openCards": [
+      "rain"
+    ],
+    "storyId": "rain",
+    "storyText": "守灯人把湿灯芯在袖口上按干。檐水一滴一滴，他数到第三十下，雨就小了。",
+    "storyLines": 2,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "fileReopen": {
+    "openCards": [],
+    "storyId": null,
+    "storyText": null,
+    "storyLines": 0,
+    "inscription": true,
+    "shellFits": true,
+    "scrollable": false,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true
+  },
+  "errors": []
+}

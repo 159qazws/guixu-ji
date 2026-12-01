@@ -1,0 +1,51 @@
+{
+  "boot": "file:///F:/yunyin-xiuxian-main/%E5%BD%92%E5%A2%9F%E7%BA%AA/index.html#/adventure/grid",
+  "done": {
+    "act": "5",
+    "scene": "rain",
+    "count": "3",
+    "finalKind": "rain",
+    "finalText": "雨灯已亮雨还在下，檐下这一小块是干的。再入梦离开",
+    "message": "雨灯亮了。雨还在下，灯罩下没有溅到一滴。",
+    "rainLayer": true,
+    "rainPointerEvents": "none",
+    "shellWithinViewport": true,
+    "overflowX": false,
+    "overflowY": false,
+    "bodyLocked": true
+  },
+  "lamp": {
+    "open": true,
+    "litCount": "4",
+    "cards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "litCards": [
+      "double",
+      "snow",
+      "snow-plus",
+      "rain"
+    ],
+    "inscription": true,
+    "inscriptionText": "合灯驿道的灯、渡口的灯、雪里的灯、雨里的灯，今夜都点过了。风停不停都不打紧，灯下总留着一圈干地。梦到这里，灯都替你留着。",
+    "entryText": "灯录 · 已亮 4/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": false,
+    "overflowX": false
+  },
+  "closed": {
+    "open": false,
+    "cards": [],
+    "litCards": [],
+    "inscription": false,
+    "inscriptionText": null,
+    "entryText": "灯录 · 已亮 4/4只记梦，不取物",
+    "rainEntryText": "雨夜听漏 · 第四梦檐水敲了一夜，守灯人守着一盏湿芯。",
+    "scrollable": null,
+    "overflowX": false
+  },
+  "errors": []
+}

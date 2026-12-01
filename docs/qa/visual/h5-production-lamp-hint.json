@@ -1,0 +1,43 @@
+{
+  "zero": {
+    "text": "四夜一盏未点；灯下的第一场梦还在等。",
+    "seen": "0",
+    "hintH": 15,
+    "hintTop": 498,
+    "lampTop": 516,
+    "hintAboveRow": true,
+    "overflowX": false,
+    "entryVisible": true
+  },
+  "three": {
+    "text": "已亮 3/4；只差「雨灯」那一夜。",
+    "seen": "3",
+    "hintH": 15,
+    "hintTop": 498,
+    "lampTop": 516,
+    "hintAboveRow": true,
+    "overflowX": false,
+    "entryVisible": true
+  },
+  "four": {
+    "text": "四夜的灯都点过了；灯录里还留着几段旧事。",
+    "seen": "4",
+    "hintH": 15,
+    "hintTop": 498,
+    "lampTop": 516,
+    "hintAboveRow": true,
+    "overflowX": false,
+    "entryVisible": true
+  },
+  "w320": {
+    "text": "已亮 1/4；还差「雪灯」「风雪灯」「雨灯」。",
+    "seen": "1",
+    "hintH": 15,
+    "hintTop": 326,
+    "lampTop": 344,
+    "hintAboveRow": true,
+    "overflowX": false,
+    "entryVisible": true
+  },
+  "errors": []
+}

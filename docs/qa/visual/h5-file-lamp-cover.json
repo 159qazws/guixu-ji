@@ -1,0 +1,56 @@
+{
+  "fileCover": {
+    "lit": "4",
+    "cover": "荒驿灯录 · 四夜",
+    "inscription": true,
+    "afterword": null,
+    "openCards": [],
+    "shellFits": true,
+    "scrollable": false,
+    "scrollH": 566,
+    "clientH": 566,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true,
+    "sub": "只记梦，不取物 · 4/4 · 已翻 0/4",
+    "read": "0",
+    "scrollTop": 0
+  },
+  "fileAfter": {
+    "lit": "4",
+    "cover": "荒驿灯录 · 四夜",
+    "inscription": true,
+    "afterword": "旧事也都翻过了，睡罢。",
+    "openCards": [
+      "rain"
+    ],
+    "shellFits": true,
+    "scrollable": false,
+    "scrollH": 625,
+    "clientH": 625,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true,
+    "sub": "只记梦，不取物 · 4/4 · 已翻 4/4",
+    "read": "4",
+    "scrollTop": 0
+  },
+  "fileReopen": {
+    "lit": "4",
+    "cover": "荒驿灯录 · 四夜",
+    "inscription": true,
+    "afterword": null,
+    "openCards": [],
+    "shellFits": true,
+    "scrollable": false,
+    "scrollH": 566,
+    "clientH": 566,
+    "overflowX": false,
+    "overflowY": false,
+    "closeReachable": true,
+    "sub": "只记梦，不取物 · 4/4 · 已翻 0/4",
+    "read": "0",
+    "scrollTop": 0
+  },
+  "errors": []
+}
