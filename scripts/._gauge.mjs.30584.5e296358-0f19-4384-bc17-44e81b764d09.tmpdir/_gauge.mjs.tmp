@@ -1,0 +1,67 @@
+import { readFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+/**
+ * 临时探针(用完即删):把 8px 进度条的新旧两版在真浏览器里排一遍,量几何与色值。
+ *
+ * 想验三件事:
+ *  1. 加了 4px border-image 之后,条**不会**因为边框占位而变矮或被吃光;
+ *  2. 填充色真的跟随 --bar-fill(语义条能改成红/玫瑰);
+ *  3. 6px 与 4px 的细条完全没受影响(不接图,仍是纯 CSS)。
+ */
+const root = process.cwd()
+const css = readFileSync(resolve(root, 'src/style.css'), 'utf8')
+
+const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<style>${css}</style>
+<style>
+  body{margin:0;padding:16px;background:#0b111e;color:#d6e0f0;font-family:system-ui,sans-serif}
+  .row{margin:10px 0 18px}
+  .cap{font-size:11px;color:#7f8ea8;margin:6px 0 4px}
+  .w{width:280px}
+</style></head><body>
+
+<div class="cap">新 · 8px 主题青(修为条)</div>
+<div class="row w"><div class="bar-gauge" id="g1"><div class="bar-fill" style="width:62%"></div></div></div>
+
+<div class="cap">新 · 8px 语义色(气血条,--bar-fill 改红)</div>
+<div class="row w"><div class="bar-gauge" id="g2"><div class="bar-fill" style="width:38%;--bar-fill:#f87171"></div></div></div>
+
+<div class="cap">新 · 8px 玫瑰(缘契条)</div>
+<div class="row w"><div class="bar-gauge" id="g3"><div class="bar-fill" style="width:80%;--bar-fill:#fb7185"></div></div></div>
+
+<div class="cap">旧 · 8px 纯 CSS 对照</div>
+<div class="row w"><div style="height:8px;overflow:hidden;border-radius:9999px;background:#1c2740" id="g0"><div class="bar-fill" style="width:62%;height:100%;background:#b7d4e8"></div></div></div>
+
+<div class="cap">未动 · 6px 细条(血条)</div>
+<div class="row w"><div style="height:6px;overflow:hidden;border-radius:9999px;background:#1c2740" id="s6"><div class="bar-fill" style="width:55%;height:100%;background:#8fb3c9"></div></div></div>
+
+<div class="cap">未动 · 4px 细条</div>
+<div class="row w"><div style="height:4px;overflow:hidden;border-radius:9999px;background:#1c2740" id="s4"><div class="bar-fill" style="width:70%;height:100%;background:#8fb3c9"></div></div></div>
+
+<pre id="OUT" style="display:none">PENDING</pre>
+<script>
+window.addEventListener('load', () => {
+  const m = (id) => {
+    const el = document.getElementById(id)
+    const f = el.querySelector('.bar-fill')
+    const r = el.getBoundingClientRect()
+    const rf = f.getBoundingClientRect()
+    return {
+      h: Math.round(r.height * 10) / 10,
+      fillW: Math.round(rf.width),
+      fillH: Math.round(rf.height * 10) / 10,
+      fillBg: getComputedStyle(f).backgroundColor,
+      borderImg: getComputedStyle(el).borderImageSource.slice(0, 28)
+    }
+  }
+  const out = { gauge1: m('g1'), gauge2: m('g2'), gauge3: m('g3'), old8: m('g0'), thin6: m('s6'), thin4: m('s4') }
+  document.getElementById('OUT').textContent = 'RESULT:' + JSON.stringify(out)
+})
+</script>
+</body></html>`
+
+const out = resolve(root, '.workbuddy/audit/gauge_probe.html')
+writeFileSync(out, html, 'utf8')
+console.log('wrote', out)

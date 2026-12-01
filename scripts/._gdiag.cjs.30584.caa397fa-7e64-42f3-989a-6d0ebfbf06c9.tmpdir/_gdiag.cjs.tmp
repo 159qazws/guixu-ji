@@ -1,0 +1,35 @@
+/* 临时探针(用完即删):单独诊断「百分比宽度 + 负左边距」在 border-image 下到底怎么算。 */
+const { writeFileSync } = require('node:fs')
+const { resolve } = require('node:path')
+
+const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+.box { width: 280px; }
+.gauge { position: relative; height: 8px; overflow: hidden; border-radius: 9999px;
+         border: 4px solid transparent; background: #0d1321; box-sizing: border-box; }
+.f1 { height: 100%; border: 4px solid transparent; box-sizing: border-box;
+      background-color: #b7d4e8; background-clip: padding-box; }
+.f2 { height: 100%; border: 4px solid transparent; box-sizing: border-box;
+      background-color: #b7d4e8; background-clip: padding-box;
+      margin-left: -4px; width: calc(100% + 4px); }
+.f3 { position: absolute; left: 0; top: 0; height: 100%; border: 4px solid transparent;
+      box-sizing: border-box; background-color: #b7d4e8; background-clip: padding-box;
+      width: calc(62% + 8px); margin-left: -4px; }
+</style></head><body>
+<div class="box"><div class="gauge"><div class="f1" id="f1" style="width:62%"></div></div></div>
+<div class="box"><div class="gauge"><div class="f2" id="f2" style="width:62%"></div></div></div>
+<div class="box"><div class="gauge"><div class="f3" id="f3" style="width:62%"></div></div></div>
+<pre id="OUT" style="display:none">PENDING</pre>
+<script>
+window.addEventListener('load', () => {
+  const m = (id) => {
+    const f = document.getElementById(id)
+    const r = f.getBoundingClientRect()
+    const cs = getComputedStyle(f)
+    return { w: Math.round(r.width), left: Math.round(r.left), cssW: cs.width, ml: cs.marginLeft }
+  }
+  document.getElementById('OUT').textContent = 'RESULT:' + JSON.stringify({ f1: m('f1'), f2: m('f2'), f3: m('f3') })
+})
+</script></body></html>`
+
+writeFileSync(resolve('F:/yunyin-xiuxian-main/.workbuddy/audit/gauge_diag.html'), html, 'utf8')
+console.log('ok')

@@ -1,0 +1,89 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+/**
+ * UI 预览探针(临时,用完即删 —— 项目规矩不留探针进仓库)。
+ *
+ * 目的:不跑整个应用,只想看「二级页签栏」这一件东西在真浏览器里长什么样。
+ * 做法:把 style.css 原样搬进来 + 用 glyphs.ts 里的路径直接拼 SVG,
+ * 再用无头 Edge 截图。这样验的是**真实的样式与真实的图标**,
+ * 而不是我脑补的样子。
+ */
+
+const root = process.cwd()
+const css = readFileSync(resolve(root, 'src/style.css'), 'utf8')
+const glyphSrc = readFileSync(resolve(root, 'src/data/glyphs.ts'), 'utf8')
+
+// 从 glyphs.ts 里抠出需要的几条路径定义(够用即可,不求通用)
+function glyphBlock(name: string, region: string): string {
+  const at = region.indexOf(`  ${name}: {`)
+  if (at < 0) throw new Error(`glyph ${name} not found`)
+  const end = region.indexOf('\n  },', at)
+  return region.slice(at, end)
+}
+function pathsOf(name: string): string[] {
+  const block = glyphBlock(name, glyphSrc)
+  return [...block.matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((s) => s.startsWith('M') || s.startsWith('m'))
+}
+
+function svg(name: string, size = 13): string {
+  const cls = name === 'active' ? '' : ''
+  void cls
+  const paths = pathsOf(name).map((d) => `<path d="${d}" fill="none" stroke="currentColor"/>`).join('')
+  return `<svg class="glyph-icon" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
+}
+
+const TABS = [
+  ['region', '诸域', 'sect'],
+  ['secret', '秘境', 'danger'],
+  ['idle', '挂机地', 'clock'],
+  ['memory', '世界记忆', 'scroll'],
+  ['tower', '塔', 'formation'],
+  ['boss', 'BOSS', 'boss'],
+  ['theme', '命题', 'task'],
+  ['trial', '逆旅', 'breath'],
+  ['celestial', '终局', 'star']
+]
+
+const tabHtml = (active: number) => `
+<div class="hub-tabs" role="tablist">
+  ${TABS.map(([k, label, icon], i) => `
+  <button class="hub-tab hub-tab--icon" ${i === active ? 'aria-current="true"' : ''}>
+    ${svg(icon)}<span class="hub-tab-text">${label}</span>${i === 2 ? '<i class="ink-dot hub-tab-dot"></i>' : ''}
+  </button>`).join('')}
+</div>`
+
+// 旧版(纯文字)对照
+const oldTabHtml = `
+<div class="hub-tabs">
+  ${TABS.map(([k, label], i) => `<button class="hub-tab" ${i === 4 ? 'aria-current="true"' : ''}>${label}</button>`).join('')}
+</div>`
+
+const html = `<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<style>${css}</style>
+<style>
+  body { margin: 0; padding: 18px; background: #0b111e; color: #d6e0f0;
+         font-family: system-ui, "Microsoft YaHei", sans-serif; }
+  .cap { font-size: 11px; color: #7f8ea8; margin: 14px 0 6px; letter-spacing: .08em; }
+  .wrap { max-width: 420px; }
+  /* 底部 tab 选中态也带上一点墨晕,便于对照 */
+  .ink-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%;
+             background: #d87a7a; display: inline-block; }
+  .hub-tab-dot { top: 2px; right: 3px; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="cap">改造后 · 带图标的二级页签栏(选中:塔)</div>
+  ${tabHtml(4)}
+  <div class="cap">改造前 · 纯文字(选中:塔)</div>
+  ${oldTabHtml}
+  <div class="cap">窄屏(320px)下是否折行</div>
+  <div style="width:320px">${tabHtml(0)}</div>
+</div>
+</body></html>`
+
+mkdirSync(resolve(root, '.workbuddy/audit'), { recursive: true })
+const out = resolve(root, '.workbuddy/audit/tabhub_probe.html')
+writeFileSync(out, html, 'utf8')
+console.log('wrote', out)

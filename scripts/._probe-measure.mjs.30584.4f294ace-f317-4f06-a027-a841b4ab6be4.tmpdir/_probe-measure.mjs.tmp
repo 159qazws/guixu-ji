@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+/**
+ * 几何核实(临时探针,用完即删)。
+ *
+ * 截图通道被本机 safe-delete 拦截器挡着,所以改走「量 DOM」:
+ * 用 Edge 的无头模式把页面跑起来,把改造前/后两版页签栏的
+ * 实际几何(高度、是否有 svg、选中态色值、窄屏是否折行)打成 JSON 读回来。
+ *
+ * 这比看图更硬:图只能看出「好像变了」,数字能证明「没被压扁、没折行」。
+ */
+const root = process.cwd()
+const js = `
+(() => {
+  const q = (s, r) => (r || document).querySelector(s)
+  const px = (el, p) => parseFloat(getComputedStyle(el)[p]) || 0
+  const row = (sel) => {
+    const box = q(sel)
+    const tabs = [...box.querySelectorAll('.hub-tab')]
+    const tops = new Set(tabs.map(t => Math.round(t.getBoundingClientRect().top)))
+    const act = q(sel + ' .hub-tab[aria-current="true"]')
+    return {
+      boxH: Math.round(box.getBoundingClientRect().height),
+      tabH: Math.round(tabs[0].getBoundingClientRect().height),
+      rows: tops.size,
+      svgCount: box.querySelectorAll('svg').length,
+      activeSvg: act ? act.querySelectorAll('svg').length : 0,
+      activeColor: act ? getComputedStyle(act).color : null,
+      activeTextColor: act ? getComputedStyle(q('.hub-tab-text', act) || act).color : null,
+      textFont: tabs[0].querySelector('.hub-tab-text') ? px(tabs[0].querySelector('.hub-tab-text'), 'fontSize') : null
+    }
+  }
+  const out = {
+    newWide: row('#newWide'),
+    oldWide: row('#oldWide'),
+    newNarrow: row('#newNarrow')
+  }
+  const pre = document.createElement('pre')
+  pre.id = 'RESULT'
+  pre.textContent = 'RESULT_JSON:' + JSON.stringify(out)
+  pre.style.display = 'none'
+  document.body.appendChild(pre)
+  return JSON.stringify(out)
+})()
+`
+
+// 把探针页改造成带测量脚本的版本
+const src = readFileSync(resolve(root, '.workbuddy/audit/tabhub_probe.html'), 'utf8')
+const wrapped = src
+  .replace('<div class="cap">改造后 · 带图标的二级页签栏(选中:塔)</div>', '<div class="cap">改造后</div>')
+  .replace(/<div class="hub-tabs" role="tablist">/, '<div id="newWide" class="hub-tabs" role="tablist">')
+  .replace('<div class="cap">改造前 · 纯文字(选中:塔)</div>', '<div class="cap">改造前</div>')
+  .replace(/<div class="hub-tabs">\s*\n\s*<button class="hub-tab" /, '<div id="oldWide" class="hub-tabs">\n  <button class="hub-tab" ')
+  .replace('<div class="cap">窄屏(320px)下是否折行</div>', '<div class="cap">窄屏</div>')
+  .replace('<div style="width:320px">', '<div id="newNarrow" style="width:320px">')
+  .replace('</body>', `<script>window.addEventListener('load', () => { window.__R = ${js}() })</script></body>`)
+
+const out = resolve(root, '.workbuddy/audit/tabhub_measure.html')
+writeFileSyncSafe(out, wrapped)
+console.log(out)
+
+function writeFileSyncSafe(p, s) {
+  const fs = require('node:fs')
+  fs.writeFileSync(p, s, 'utf8')
+}

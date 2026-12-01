@@ -1,0 +1,30 @@
+import { readdirSync, statSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+/** 临时探针(用完即删):列出所有用到 .bar-fill 的地方与它所在的条高。 */
+function walk(d, acc = []) {
+  for (const n of readdirSync(d)) {
+    const p = join(d, n)
+    if (statSync(p).isDirectory()) walk(p, acc)
+    else if (/\.(vue|ts)$/.test(n) && !n.endsWith('.spec.ts')) acc.push(p)
+  }
+  return acc
+}
+
+for (const f of walk('src')) {
+  const src = readFileSync(f, 'utf8')
+  const lines = src.split('\n')
+  lines.forEach((line, i) => {
+    if (!line.includes('bar-fill')) return
+    // 往上找最近的 class="h-X ..." 容器
+    let height = '?'
+    for (let k = i; k >= Math.max(0, i - 4); k--) {
+      const m = /class="([^"]*)"/.exec(lines[k])
+      if (m) {
+        const h = /\bh-(\d+(?:\.\d+)?)\b/.exec(m[1])
+        if (h) { height = `h-${h[1]} (${Number(h[1]) * 4}px)`; break }
+      }
+    }
+    console.log(`${f.replace(/\\/g, '/')}:${i + 1}  bar=${height}  ${line.trim().slice(0, 70)}`)
+  })
+}

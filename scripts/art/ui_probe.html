@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="__CSS__">
+  <title>UI 探针</title>
+  <style>
+    body { background: #05080f; color: #e7ecf5; font-family: system-ui, "Noto Serif SC", serif; margin: 0; }
+    .wrap { padding: 10px 12px 24px; }
+    .h { font-size: 10px; color: #8fb3c9; letter-spacing: .18em; margin: 14px 0 6px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 模拟顶栏 -->
+  <header class="top-bar">
+    <div class="tb-top">
+      <span class="tb-brand">归墟纪</span>
+      <span class="tb-page">修炼</span>
+      <span class="tb-realm">金丹</span>
+      <span class="tb-lv">Lv.7</span>
+      <button class="tb-mail">✉</button>
+      <button class="tb-gear">⚙</button>
+    </div>
+    <div class="tb-bar"><div class="bar-fill" style="width:62%"></div></div>
+    <div class="tb-coins">
+      <span class="tb-coin tb-coin-exp">修为<b>128.4万</b></span>
+      <span class="tb-coin tb-coin-gold">灵石<b>3,820</b></span>
+      <span class="tb-coin tb-coin-gem">仙玉<b>46</b></span>
+      <span class="tb-vip">VIP 未启</span>
+    </div>
+  </header>
+
+  <p class="h">CARD · 面板九宫格</p>
+  <div class="card">
+    <div class="flex items-center justify-between">
+      <span class="card-title">洞府 · 灵田</span>
+      <span class="text-[10px] text-ink/40">三阶</span>
+    </div>
+    <p class="text-xs leading-relaxed text-ink/70">
+      灵田里种着三株青灵草，再有半日便可收。田埂上留着昨日脚印，浅浅的一行。
+    </p>
+    <div class="row">
+      <button class="btn btn-primary">收取</button>
+      <button class="btn">查看</button>
+      <button class="btn btn-sm">详情</button>
+      <button class="btn btn-xs">⋯</button>
+      <button class="btn" disabled>未解锁</button>
+    </div>
+  </div>
+
+  <p class="h">CARD · 宽卡 / 窄卡（同一张图，无接缝）</p>
+  <div class="card">
+    <p class="text-xs text-ink/60">一条长卡片，用来验证四角是否稳定、边线是否连续。</p>
+  </div>
+  <div class="row" style="align-items:stretch">
+    <div class="card" style="width:120px"><p class="text-xs text-ink/60">窄卡</p></div>
+    <div class="card" style="width:120px"><p class="text-xs text-ink/60">窄卡</p></div>
+  </div>
+
+  <p class="h">BUTTON · 四态</p>
+  <div class="row">
+    <button class="btn">常态</button>
+    <button class="btn btn-primary">主按钮</button>
+    <button class="btn btn-sm">小按钮</button>
+    <button class="btn btn-xs">极小</button>
+    <button class="btn" disabled>禁用</button>
+  </div>
+
+  <p class="h">CHIP · 墨签</p>
+  <div class="row">
+    <button class="chip-ink">稳进</button>
+    <button class="chip-ink">险进</button>
+    <button class="chip-ink">参悟</button>
+    <span class="rh-chip">道基稳固</span>
+  </div>
+
+  <p class="h">AVATAR · 外框</p>
+  <div class="row">
+    <span class="art-avatar">灵</span>
+    <span class="art-avatar art-avatar-sm">兽</span>
+    <span class="daoist-avatar">道</span>
+  </div>
+
+  <p class="h">DIALOG · 弹窗九宫格</p>
+  <div style="position:relative;height:260px;background:rgba(0,0,0,.6);padding:16px;border-radius:8px">
+    <div class="dialog-card card" style="max-width:340px;margin:0 auto">
+      <h3 class="text-center text-bronze-bright">夜半叩门</h3>
+      <p class="text-sm leading-relaxed text-ink/80">
+        门外站着个湿透的人。他说是从下游来的，问你讨一口热水。
+      </p>
+      <button class="btn w-full text-left text-xs">给他一碗热的</button>
+      <button class="btn w-full text-left text-xs">闭门不应</button>
+    </div>
+  </div>
+
+  <p class="h">NAV · 底部页签</p>
+  <nav class="bottom-nav" style="position:static">
+    <span class="tab-btn" aria-current="true"><span class="tab-ico">◈</span><span>主页</span></span>
+    <span class="tab-btn"><span class="tab-ico">◈</span><span>伙伴</span><i class="ink-dot tab-badge"></i></span>
+    <span class="tab-btn"><span class="tab-ico">◈</span><span>战斗</span></span>
+    <span class="tab-btn"><span class="tab-ico">◈</span><span>门派</span></span>
+    <span class="tab-btn"><span class="tab-ico">◈</span><span>坊市</span></span>
+    <span class="tab-btn"><span class="tab-ico">◈</span><span>洞府</span></span>
+    <span class="tab-btn"><span class="tab-ico">◈</span><span>行囊</span></span>
+  </nav>
+
+  <p class="h">SEAL · 品质印章（预留）</p>
+  <div class="row" id="seals"></div>
+
+</div>
+<script>
+  // 印章素材直接引用构建产物里的文件名；找不到就跳过（探针只为看形状）
+  const box = document.getElementById('seals')
+  for (let i = 1; i <= 5; i++) {
+    const s = document.createElement('span')
+    s.style.cssText = 'display:inline-block;width:24px;height:24px;background:#111827;border-radius:50%'
+    box.appendChild(s)
+  }
+</script>
+</body>
+</html>

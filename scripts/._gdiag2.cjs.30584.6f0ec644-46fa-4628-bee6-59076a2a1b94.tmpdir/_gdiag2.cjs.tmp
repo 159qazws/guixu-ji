@@ -1,0 +1,27 @@
+/* 临时探针(用完即删):直接量「绝对定位 + 百分比」在 border-image 轨道里的实际宽度。 */
+const { writeFileSync, readFileSync } = require('node:fs')
+const { resolve } = require('node:path')
+
+const css = readFileSync('F:/yunyin-xiuxian-main/src/style.css', 'utf8')
+const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style>
+<style>body{margin:0;padding:16px;background:#0b111e}.w{width:280px}</style></head><body>
+<div class="w"><div class="bar-gauge" id="a"><div class="bar-fill" style="width:62%"></div></div></div>
+<div class="w"><div class="bar-gauge" id="b"><div class="bar-fill" style="width:100%"></div></div></div>
+<div class="w"><div style="height:8px;overflow:hidden;border-radius:9999px;background:#1c2740" id="c">
+  <div class="bar-fill" style="width:62%;height:100%;background:#b7d4e8"></div></div></div>
+<pre id="OUT" style="display:none">PENDING</pre>
+<script>
+window.addEventListener('load', () => {
+  const m = (id) => {
+    const g = document.getElementById(id)
+    const f = g.querySelector('.bar-fill')
+    const rg = g.getBoundingClientRect(), rf = f.getBoundingClientRect()
+    return { gaugeW: Math.round(rg.width), fillW: Math.round(rf.width),
+             fillLeft: Math.round(rf.left - rg.left), pos: getComputedStyle(f).position }
+  }
+  document.getElementById('OUT').textContent = 'RESULT:' + JSON.stringify({ a62: m('a'), b100: m('b'), cOld62: m('c') })
+})
+</script></body></html>`
+
+writeFileSync(resolve('F:/yunyin-xiuxian-main/.workbuddy/audit/gauge_diag2.html'), html, 'utf8')
+console.log('ok')
