@@ -1,0 +1,45 @@
+name: Feature request / 想法与建议
+description: A new mechanic, a piece of content, or a quality-of-life tweak.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想法
+      description: 想加什么，或者想改什么。
+      placeholder: 例：雨夜底噪想有一个独立开关，不想听长音的玩家可以单关。
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得做
+      description: 它提升了可玩性、可读性还是体验？请说清受益的是哪一类玩家。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      options:
+        - 玩法机制
+        - 数值平衡
+        - 内容与剧情
+        - 交互与 UI
+        - 美术表现
+        - 音效与氛围
+        - 工程与测试
+        - 文档
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充（可选）
+      description: 参考、草图、竞品做法、你能接受的最小实现。
+    validations:
+      required: false

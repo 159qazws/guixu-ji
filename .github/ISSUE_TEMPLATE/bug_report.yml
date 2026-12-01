@@ -1,0 +1,52 @@
+name: Bug report / 问题反馈
+description: Something behaves differently from what you expected.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 一两句话说明现象即可，越具体越好。
+      placeholder: 例：在 320×568 的屏幕上打开灯录，封页被标题栏压掉半行。
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 你期望的样子
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 …
+        2. 点 … 
+        3. 看到 …
+    validations:
+      required: true
+
+  - type: input
+    id: build
+    attributes:
+      label: 包与构建
+      description: 单文件包请在页面底部或构建产物里找 index.html 的哈希后 8 位。
+      placeholder: 例：index-zR_gjqNW / npm run build:h5
+
+  - type: input
+    id: env
+    attributes:
+      label: 设备 / 系统 / 浏览器
+      placeholder: 例：iPhone 13 · iOS 18.2 · Safari / Windows 11 · Chrome 131
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或日志（可选）
+      description: 截图可以直接拖进输入框。
+    validations:
+      required: false
